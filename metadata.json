@@ -1,0 +1,6 @@
+{
+  "name": "Saeed & Associates Law Firm",
+  "description": "Advocates & Legal Consultants providing distinguished legal representation, litigation, and consultancy services in Pakistan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
