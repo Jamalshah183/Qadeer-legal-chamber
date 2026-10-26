@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { motion, AnimatePresence } from 'motion/react';
 import { ChevronLeft, ChevronRight, Gavel, Scale, FileText, ShieldAlert, Users, Building2, Landmark, Briefcase } from 'lucide-react';
 
 interface PracticeAreasSectionProps {
@@ -63,10 +64,16 @@ export const PracticeAreasSection: React.FC<PracticeAreasSectionProps> = ({ onSe
   const visibleAreas = allAreas.slice(startIndex, startIndex + itemsPerPage);
 
   return (
-    <section className="py-20 lg:py-24 bg-[#0a1128] text-white" id="practice-areas">
+    <section className="py-20 lg:py-24 bg-[#0a1128] text-white overflow-hidden" id="practice-areas">
       <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-16">
-        {/* Header */}
-        <div className="text-center space-y-2 mb-14">
+        {/* Header with Scroll Revealing Animation */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+          className="text-center space-y-2 mb-14"
+        >
           <span className="text-xs font-semibold uppercase tracking-widest text-[#c27835]">
             Practice Areas
           </span>
@@ -76,57 +83,74 @@ export const PracticeAreasSection: React.FC<PracticeAreasSectionProps> = ({ onSe
           <p className="text-xs sm:text-sm text-neutral-300 max-w-2xl mx-auto font-normal">
             Qadeer Legal Chambers provides comprehensive legal services in the following areas:
           </p>
-        </div>
+        </motion.div>
 
         {/* Practice Areas Slider/Grid with Arrows */}
         <div className="relative max-w-5xl mx-auto">
           {/* Left Arrow */}
-          <button
+          <motion.button
+            whileHover={{ scale: 1.12, backgroundColor: '#af6625' }}
+            whileTap={{ scale: 0.92 }}
             onClick={handlePrev}
-            className="absolute -left-3 sm:-left-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#c27835] hover:bg-[#af6625] text-white flex items-center justify-center shadow-lg transition-transform active:scale-95"
+            className="absolute -left-3 sm:-left-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#c27835] text-white flex items-center justify-center shadow-lg transition-colors cursor-pointer"
             aria-label="Previous practice areas"
           >
             <ChevronLeft className="w-5 h-5" />
-          </button>
+          </motion.button>
 
           {/* Right Arrow */}
-          <button
+          <motion.button
+            whileHover={{ scale: 1.12, backgroundColor: '#af6625' }}
+            whileTap={{ scale: 0.92 }}
             onClick={handleNext}
-            className="absolute -right-3 sm:-right-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#c27835] hover:bg-[#af6625] text-white flex items-center justify-center shadow-lg transition-transform active:scale-95"
+            className="absolute -right-3 sm:-right-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#c27835] text-white flex items-center justify-center shadow-lg transition-colors cursor-pointer"
             aria-label="Next practice areas"
           >
             <ChevronRight className="w-5 h-5" />
-          </button>
+          </motion.button>
 
-          {/* Cards Grid (White cards as in the reference) */}
+          {/* Cards Grid with Staggered Scroll Entrance & Spring Hover */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 px-4">
-            {visibleAreas.map((area, idx) => {
-              const Icon = area.icon;
-              return (
-                <div
-                  key={idx}
-                  className="bg-white text-neutral-900 rounded-xs p-8 shadow-xl flex flex-col items-center text-center justify-between min-h-[290px] border border-neutral-100 hover:-translate-y-1 transition-transform duration-200"
-                >
-                  {/* Outline Icon */}
-                  <div className="text-[#c27835] mb-5">
-                    <Icon className="w-12 h-12 stroke-[1.25]" />
-                  </div>
-
-                  {/* Title */}
-                  <h3 className="font-serif font-bold text-base sm:text-lg text-neutral-900 mb-6 leading-snug">
-                    {area.title}
-                  </h3>
-
-                  {/* Button */}
-                  <button
-                    onClick={() => onSelectPracticeArea(area.title)}
-                    className="mt-auto bg-[#c27835] hover:bg-[#af6625] text-white text-xs font-semibold px-6 py-2.5 rounded-xs tracking-wider uppercase transition-colors shadow-xs active:scale-98"
+            <AnimatePresence mode="wait">
+              {visibleAreas.map((area, idx) => {
+                const Icon = area.icon;
+                return (
+                  <motion.div
+                    key={`${startIndex}-${idx}`}
+                    initial={{ opacity: 0, y: 25, scale: 0.97 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: -20, scale: 0.97 }}
+                    transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
+                    whileHover={{ y: -8, transition: { duration: 0.25 } }}
+                    className="bg-white text-neutral-900 rounded-xs p-8 shadow-xl flex flex-col items-center text-center justify-between min-h-[300px] border border-neutral-100 group transition-shadow duration-300 hover:shadow-2xl"
                   >
-                    Book Now
-                  </button>
-                </div>
-              );
-            })}
+                    {/* Outline Icon with Hover Rotate */}
+                    <motion.div
+                      whileHover={{ scale: 1.15, rotate: 6 }}
+                      transition={{ type: 'spring', stiffness: 350, damping: 20 }}
+                      className="text-[#c27835] mb-5 group-hover:text-[#a86124] transition-colors"
+                    >
+                      <Icon className="w-12 h-12 stroke-[1.25]" />
+                    </motion.div>
+
+                    {/* Title */}
+                    <h3 className="font-serif font-bold text-base sm:text-lg text-neutral-900 mb-6 leading-snug group-hover:text-[#c27835] transition-colors">
+                      {area.title}
+                    </h3>
+
+                    {/* Button */}
+                    <motion.button
+                      whileHover={{ scale: 1.05, backgroundColor: '#af6625' }}
+                      whileTap={{ scale: 0.95 }}
+                      onClick={() => onSelectPracticeArea(area.title)}
+                      className="mt-auto bg-[#c27835] text-white text-xs font-semibold px-6 py-2.5 rounded-xs tracking-wider uppercase transition-colors shadow-xs cursor-pointer"
+                    >
+                      Book Now
+                    </motion.button>
+                  </motion.div>
+                );
+              })}
+            </AnimatePresence>
           </div>
         </div>
       </div>

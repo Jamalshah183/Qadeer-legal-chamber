@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { ChevronDown, ChevronUp } from 'lucide-react';
+import { motion, AnimatePresence } from 'motion/react';
+import { ChevronDown } from 'lucide-react';
 
 export const FAQSection: React.FC = () => {
   // Initially open FAQ 1 and FAQ 7 as seen in the reference screenshot
@@ -63,55 +64,82 @@ export const FAQSection: React.FC = () => {
     },
   ];
 
-  const renderFAQ = (item: { id: string; question: string; answer: string }) => {
+  const renderFAQ = (item: { id: string; question: string; answer: string }, idx: number) => {
     const isOpen = !!openIds[item.id];
     return (
-      <div key={item.id} className="border border-neutral-200 rounded-xs overflow-hidden shadow-xs">
+      <motion.div
+        key={item.id}
+        initial={{ opacity: 0, y: 15 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, amount: 0.15 }}
+        transition={{ duration: 0.45, delay: idx * 0.08 }}
+        className="border border-neutral-200/90 rounded-xs overflow-hidden shadow-xs"
+      >
         {/* Accordion Header */}
         <button
           onClick={() => toggleFAQ(item.id)}
-          className={`w-full p-4 sm:p-5 flex items-center justify-between text-left transition-colors font-medium text-xs sm:text-[13px] leading-snug ${
+          className={`w-full p-4 sm:p-5 flex items-center justify-between text-left transition-colors font-medium text-xs sm:text-[13px] leading-snug cursor-pointer ${
             isOpen
               ? 'bg-[#b56e2f] text-white'
               : 'bg-white text-neutral-800 hover:bg-neutral-50'
           }`}
         >
           <span className="font-semibold pr-3">{item.question}</span>
-          <span className="shrink-0">
-            {isOpen ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4 text-neutral-500" />}
-          </span>
+          <motion.span
+            animate={{ rotate: isOpen ? 180 : 0 }}
+            transition={{ duration: 0.25 }}
+            className="shrink-0"
+          >
+            <ChevronDown className={`w-4 h-4 ${isOpen ? 'text-white' : 'text-neutral-500'}`} />
+          </motion.span>
         </button>
 
-        {/* Accordion Body */}
-        {isOpen && (
-          <div className="bg-white p-5 border-t border-neutral-100 text-xs sm:text-[13px] text-neutral-600 leading-relaxed">
-            {item.answer}
-          </div>
-        )}
-      </div>
+        {/* Accordion Body with Smooth Height Animation */}
+        <AnimatePresence initial={false}>
+          {isOpen && (
+            <motion.div
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: 'auto', opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
+              className="overflow-hidden bg-white"
+            >
+              <div className="p-5 border-t border-neutral-100 text-xs sm:text-[13px] text-neutral-600 leading-relaxed">
+                {item.answer}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </motion.div>
     );
   };
 
   return (
-    <section className="py-20 lg:py-24 bg-[#faf9f8]" id="faq">
+    <section className="py-20 lg:py-24 bg-[#faf9f8] overflow-hidden" id="faq">
       <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-16">
-        {/* Section Header */}
-        <div className="text-center space-y-2 mb-12">
+        {/* Section Header with Scroll Reveal */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
+          className="text-center space-y-2 mb-12"
+        >
           <span className="text-xs font-semibold uppercase tracking-widest text-[#c27835]">
             FAQ
           </span>
           <h2 className="text-3xl sm:text-4xl font-serif font-bold text-neutral-900">
-            Popular Question
+            Popular Questions
           </h2>
-        </div>
+        </motion.div>
 
         {/* 2-Column FAQs */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 max-w-6xl mx-auto">
           {/* Left Column */}
-          <div className="space-y-4">{leftFAQs.map(renderFAQ)}</div>
+          <div className="space-y-4">{leftFAQs.map((faq, idx) => renderFAQ(faq, idx))}</div>
 
           {/* Right Column */}
-          <div className="space-y-4">{rightFAQs.map(renderFAQ)}</div>
+          <div className="space-y-4">{rightFAQs.map((faq, idx) => renderFAQ(faq, idx))}</div>
         </div>
       </div>
     </section>

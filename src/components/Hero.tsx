@@ -35,8 +35,8 @@ export const Hero: React.FC<HeroProps> = ({ onContactClick }) => {
         >
           {/* Reduced Opacity Image */}
           <img
-            src="/images/hero_clean_bg.jpg"
-            alt="Qadeer Legal Chambers Advocates & Legal Consultants"
+            src="/images/hero_courtroom_new.jpg"
+            alt="Qadeer Legal Chambers Advocates & Legal Consultants Grand Courtroom"
             className="w-full h-full object-cover object-center block opacity-50 sm:opacity-55 filter contrast-[1.05]"
           />
 

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Facebook, MapPin, Phone, Mail } from 'lucide-react';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 export const Footer: React.FC = () => {
   return (
@@ -111,22 +112,26 @@ export const Footer: React.FC = () => {
             <ul className="space-y-3.5 text-xs text-neutral-300">
               <li className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-[#c27835] shrink-0 mt-0.5" />
-                <span className="leading-relaxed">
-                  <strong className="text-white">Sialkot Office:</strong> Chamber No 219, Executive
-                  Block, Sialkot
-                </span>
-              </li>
-              <li className="flex items-start gap-2.5">
-                <MapPin className="w-4 h-4 text-[#c27835] shrink-0 mt-0.5" />
-                <span className="leading-relaxed">
-                  <strong className="text-white">Lahore Office:</strong> Office No.3 First Floor Manti
-                  Plaza Turner Road, Lahore High Court
-                </span>
+                <a
+                  href="https://maps.app.goo.gl/5tTbdJ3DX2rig2DU7"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="leading-relaxed hover:text-[#c27835] transition-colors"
+                >
+                  <strong className="text-white">Sialkot Office:</strong> Office No 163.A, District
+                  Courts, Sialkot, 51310, Pakistan
+                </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <Phone className="w-4 h-4 text-[#c27835] shrink-0" />
-                <a href="tel:+923009610497" className="hover:text-white transition-colors">
-                  +92 300 9610497
+                <WhatsAppIcon className="w-4 h-4 text-[#25D366] shrink-0" />
+                <a
+                  href="https://wa.me/923006140042?text=Hello%20Qadeer%20Legal%20Chambers%2C%20I%20would%20like%20to%20consult%20an%20advocate."
+                  target="_blank"
+                  rel="noreferrer"
+                  className="hover:text-[#25D366] transition-colors flex items-center gap-1.5"
+                >
+                  <span className="text-neutral-400">WhatsApp Only:</span>
+                  <span className="font-semibold text-white">+92 300 6140042</span>
                 </a>
               </li>
               <li className="flex items-center gap-2.5">

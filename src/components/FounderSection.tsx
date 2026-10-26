@@ -8,18 +8,36 @@ interface FounderSectionProps {
 
 export const FounderSection: React.FC<FounderSectionProps> = ({ onContactClick }) => {
   return (
-    <section className="py-20 lg:py-24 bg-white border-t border-neutral-100" id="founder">
+    <section className="py-20 lg:py-24 bg-white border-t border-neutral-100 overflow-hidden" id="founder">
       <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left Column: Text & Credentials */}
-          <div className="lg:col-span-7 space-y-5">
+          {/* Left Column: Text & Credentials with Smooth Scroll Reveal */}
+          <motion.div
+            initial={{ opacity: 0, x: -35 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-7 space-y-5"
+          >
             <div>
-              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#c27835] block mb-1.5">
+              <motion.span
+                initial={{ opacity: 0, y: 10 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.5, delay: 0.1 }}
+                className="text-xs font-bold uppercase tracking-[0.2em] text-[#c27835] block mb-1.5"
+              >
                 FOUNDER &amp; PRINCIPAL
-              </span>
-              <h2 className="text-2xl sm:text-3xl lg:text-[2.25rem] font-serif font-bold text-neutral-900 leading-tight">
+              </motion.span>
+              <motion.h2
+                initial={{ opacity: 0, y: 15 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+                className="text-2xl sm:text-3xl lg:text-[2.25rem] font-serif font-bold text-neutral-900 leading-tight"
+              >
                 Mian Qadeer Hussain
-              </h2>
+              </motion.h2>
               <div className="text-sm sm:text-base font-semibold text-neutral-800 mt-1 flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#c27835]" />
                 <span>Advocate High Court</span>
@@ -27,22 +45,34 @@ export const FounderSection: React.FC<FounderSectionProps> = ({ onContactClick }
             </div>
 
             {/* Core Competencies badges */}
-            <div className="flex flex-wrap gap-2.5 pt-1">
-              <span className="inline-flex items-center gap-1.5 text-xs bg-neutral-100 text-neutral-800 px-3 py-1.5 rounded-xs font-medium">
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.25 }}
+              className="flex flex-wrap gap-2.5 pt-1"
+            >
+              <span className="inline-flex items-center gap-1.5 text-xs bg-neutral-100 text-neutral-800 px-3 py-1.5 rounded-xs font-medium hover:bg-[#faf7f4] transition-colors">
                 <Scale className="w-3.5 h-3.5 text-[#c27835]" />
                 <span>Litigation &amp; Courtroom Advocacy</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 text-xs bg-neutral-100 text-neutral-800 px-3 py-1.5 rounded-xs font-medium">
+              <span className="inline-flex items-center gap-1.5 text-xs bg-neutral-100 text-neutral-800 px-3 py-1.5 rounded-xs font-medium hover:bg-[#faf7f4] transition-colors">
                 <BookOpen className="w-3.5 h-3.5 text-[#c27835]" />
                 <span>Legal Drafting &amp; Advisory</span>
               </span>
-              <span className="inline-flex items-center gap-1.5 text-xs bg-neutral-100 text-neutral-800 px-3 py-1.5 rounded-xs font-medium">
+              <span className="inline-flex items-center gap-1.5 text-xs bg-neutral-100 text-neutral-800 px-3 py-1.5 rounded-xs font-medium hover:bg-[#faf7f4] transition-colors">
                 <Award className="w-3.5 h-3.5 text-[#c27835]" />
                 <span>Dispute Resolution</span>
               </span>
-            </div>
+            </motion.div>
 
-            <div className="space-y-4 pt-1">
+            <motion.div
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.7, delay: 0.35 }}
+              className="space-y-4 pt-1"
+            >
               <p className="text-xs sm:text-[13.5px] leading-relaxed text-neutral-600 text-justify">
                 Founder and Principal of Qadeer Legal Chambers, Mian Qadeer Hussain is an Advocate High Court practising in Pakistan, with extensive experience in litigation, legal drafting, dispute resolution and advisory work.
               </p>
@@ -54,22 +84,36 @@ export const FounderSection: React.FC<FounderSectionProps> = ({ onContactClick }
               <p className="text-xs sm:text-[13.5px] leading-relaxed text-neutral-600 text-justify">
                 His practice combines traditional courtroom advocacy with a modern approach to legal research, client communication and cross-border legal cooperation.
               </p>
-            </div>
+            </motion.div>
 
-            <div className="pt-3">
-              <button
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.45 }}
+              className="pt-3"
+            >
+              <motion.button
+                whileHover={{ scale: 1.04, backgroundColor: '#af6625' }}
+                whileTap={{ scale: 0.97 }}
                 onClick={onContactClick}
-                className="bg-[#c27835] hover:bg-[#af6625] text-white text-xs font-bold tracking-widest px-8 py-3.5 rounded-xs uppercase transition-all shadow-md active:scale-98 cursor-pointer"
+                className="bg-[#c27835] text-white text-xs font-bold tracking-widest px-8 py-3.5 rounded-xs uppercase transition-all shadow-md active:scale-98 cursor-pointer"
               >
                 CONTACT US
-              </button>
-            </div>
-          </div>
+              </motion.button>
+            </motion.div>
+          </motion.div>
 
           {/* Right Column: Founder Framed Portrait Photo */}
-          <div className="lg:col-span-5 flex justify-center lg:justify-end">
+          <motion.div
+            initial={{ opacity: 0, x: 35, scale: 0.97 }}
+            whileInView={{ opacity: 1, x: 0, scale: 1 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.85, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5 flex justify-center lg:justify-end"
+          >
             <motion.div
-              whileHover={{ scale: 1.01 }}
+              whileHover={{ y: -4, scale: 1.01 }}
               transition={{ duration: 0.3 }}
               className="relative max-w-[420px] w-full rounded-xs overflow-hidden shadow-2xl bg-black border border-neutral-200"
             >
@@ -88,7 +132,7 @@ export const FounderSection: React.FC<FounderSectionProps> = ({ onContactClick }
                 </div>
               </div>
             </motion.div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

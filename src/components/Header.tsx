@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Clock, Phone, ChevronDown, Menu, X, Facebook, Twitter, Linkedin, Instagram } from 'lucide-react';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface HeaderProps {
   onOpenAppointment: () => void;
@@ -69,12 +70,16 @@ export const Header: React.FC<HeaderProps> = ({ onOpenAppointment }) => {
                 transition={{ duration: 0.5, delay: 0.2 }}
                 className="flex items-center gap-2"
               >
-                <Phone className="w-3.5 h-3.5 text-[#c57d3c]" />
+                <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
                 <a
-                  href="tel:+923009610497"
-                  className="font-sans text-[12px] lg:text-[13px] text-neutral-200 hover:text-[#c57d3c] transition-colors"
+                  href="https://wa.me/923006140042?text=Hello%20Qadeer%20Legal%20Chambers%2C%20I%20would%20like%20to%20consult%20with%20an%20advocate."
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-sans text-[12px] lg:text-[13px] text-neutral-200 hover:text-[#25D366] transition-colors flex items-center gap-1.5"
+                  title="Contact Qadeer Legal Chambers via WhatsApp"
                 >
-                  +92 300 9610497
+                  <span className="text-neutral-400 font-normal">WhatsApp Only:</span>
+                  <span className="font-semibold text-white">+92 300 6140042</span>
                 </a>
               </motion.div>
             </div>
@@ -269,8 +274,14 @@ export const Header: React.FC<HeaderProps> = ({ onOpenAppointment }) => {
           >
             <div className="text-xs text-neutral-500 flex items-center justify-between pb-2 border-b border-neutral-100">
               <span>Mon – Sat 9:00 AM – 7:00 PM</span>
-              <a href="tel:+923009610497" className="text-[#c57d3c] font-semibold">
-                +92 300 9610497
+              <a
+                href="https://wa.me/923006140042?text=Hello%20Qadeer%20Legal%20Chambers%2C%20I%20would%20like%20to%20consult%20with%20an%20advocate."
+                target="_blank"
+                rel="noreferrer"
+                className="text-[#25D366] font-bold flex items-center gap-1.5"
+              >
+                <WhatsAppIcon className="w-3.5 h-3.5" />
+                <span>WhatsApp: +92 300 6140042</span>
               </a>
             </div>
 

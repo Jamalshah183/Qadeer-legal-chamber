@@ -21,6 +21,7 @@ import { FAQSection } from './components/FAQSection.tsx';
 import { ContactAppointmentSection } from './components/ContactAppointmentSection.tsx';
 import { Footer } from './components/Footer.tsx';
 import { AppointmentModal } from './components/AppointmentModal.tsx';
+import { FloatingWhatsApp } from './components/FloatingWhatsApp.tsx';
 
 export default function App() {
   const [modalOpen, setModalOpen] = useState(false);
@@ -122,6 +123,9 @@ export default function App() {
         presetLawyer={modalLawyer}
         presetService={modalService}
       />
+
+      {/* Floating WhatsApp Action Button */}
+      <FloatingWhatsApp />
     </div>
   );
 }
