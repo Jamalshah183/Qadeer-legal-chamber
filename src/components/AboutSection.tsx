@@ -1,6 +1,39 @@
-import React from 'react';
-import { motion } from 'motion/react';
+import React, { useEffect, useRef, useState } from 'react';
+import { motion, useInView, animate } from 'motion/react';
 import { CheckCircle2 } from 'lucide-react';
+
+interface CountingNumberProps {
+  value: number;
+  duration?: number;
+  delay?: number;
+}
+
+const CountingNumber: React.FC<CountingNumberProps> = ({
+  value,
+  duration = 1.8,
+  delay = 0.45,
+}) => {
+  const [displayValue, setDisplayValue] = useState(0);
+  const ref = useRef<HTMLSpanElement>(null);
+  const isInView = useInView(ref, { once: true, amount: 0.3 });
+
+  useEffect(() => {
+    if (!isInView) return;
+
+    const controls = animate(0, value, {
+      duration,
+      delay,
+      ease: [0.16, 1, 0.3, 1],
+      onUpdate: (latest) => {
+        setDisplayValue(Math.round(latest));
+      },
+    });
+
+    return () => controls.stop();
+  }, [isInView, value, duration, delay]);
+
+  return <span ref={ref}>{displayValue.toLocaleString()}</span>;
+};
 
 interface AboutSectionProps {
   onBookNow?: () => void;
@@ -31,6 +64,8 @@ export const AboutSection: React.FC<AboutSectionProps> = () => {
                 <img
                   src="/images/about_lawyer_consult_new.jpg"
                   alt="Advocate reviewing legal contract in executive chambers"
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-[360px] sm:h-[420px] object-cover transition-transform duration-700 group-hover:scale-105"
                 />
               </motion.div>
@@ -47,6 +82,8 @@ export const AboutSection: React.FC<AboutSectionProps> = () => {
                   <img
                     src="/images/about_signing_new.jpg"
                     alt="Senior attorney signing official legal agreement with fountain pen"
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-[175px] sm:h-[203px] object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 </motion.div>
@@ -60,6 +97,8 @@ export const AboutSection: React.FC<AboutSectionProps> = () => {
                   <img
                     src="/images/about_advocates_corridor_new.jpg"
                     alt="Pakistani advocates in legal robes walking along High Court corridor"
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-[175px] sm:h-[203px] object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                 </motion.div>
@@ -78,7 +117,7 @@ export const AboutSection: React.FC<AboutSectionProps> = () => {
               <div className="w-1.5 h-10 bg-[#c27835] rounded-full" />
               <div>
                 <div className="text-2xl sm:text-3xl font-bold font-sans tracking-tight text-neutral-900 leading-none">
-                  2,560 <span className="text-[#c27835] font-normal">+</span>
+                  <CountingNumber value={2560} /> <span className="text-[#c27835] font-normal">+</span>
                 </div>
                 <div className="text-xs text-neutral-500 font-medium tracking-wide mt-1">
                   Cases Completed

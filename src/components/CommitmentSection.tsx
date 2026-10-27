@@ -100,6 +100,8 @@ export const CommitmentSection: React.FC = () => {
               <img
                 src="/images/commitment_team_new.jpg"
                 alt="Qadeer Legal Chambers Legal Team in conference room discussing case law"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-auto object-cover transition-transform duration-700 hover:scale-103"
               />
             </motion.div>

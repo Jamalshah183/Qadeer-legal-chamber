@@ -86,6 +86,8 @@ export const WhyTrustUsSection: React.FC = () => {
               <img
                 src="/images/why_trust_chamber_new.jpg"
                 alt="Qadeer Legal Chambers Executive Consultation Office"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-auto object-cover transition-transform duration-700 hover:scale-103"
               />
             </motion.div>

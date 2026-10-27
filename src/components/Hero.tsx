@@ -35,8 +35,10 @@ export const Hero: React.FC<HeroProps> = () => {
         >
           {/* Reduced Opacity Image */}
           <img
-            src="/images/hero_courtroom_new.jpg"
-            alt="Qadeer Legal Chambers Advocates & Legal Consultants Grand Courtroom"
+            src="/images/lawyers_discussing_case.jpg"
+            alt="Qadeer Legal Chambers Advocates & Legal Consultants Discussing Legal Case"
+            fetchPriority="high"
+            decoding="async"
             className="w-full h-full object-cover object-center block opacity-50 sm:opacity-55 filter contrast-[1.05]"
           />
 

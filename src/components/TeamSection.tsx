@@ -71,6 +71,8 @@ export const TeamSection: React.FC<TeamSectionProps> = () => {
                   <img
                     src={member.image}
                     alt={member.name}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover object-top filter contrast-[1.03] transition-transform duration-700 group-hover:scale-[1.03]"
                   />
 

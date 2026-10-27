@@ -97,6 +97,8 @@ export const OverseasPakistanisSection: React.FC = () => {
               <img
                 src="/images/overseas_consult_new.jpg"
                 alt="Overseas Client Consultation Suite with Live Video Conference and International Power of Attorney"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-auto object-cover transition-transform duration-700 hover:scale-103"
               />
             </motion.div>

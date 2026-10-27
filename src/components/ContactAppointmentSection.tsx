@@ -34,16 +34,24 @@ export const ContactAppointmentSection: React.FC<ContactAppointmentSectionProps>
             <motion.div
               whileHover={{ y: -3 }}
               transition={{ duration: 0.25 }}
-              className="relative rounded-xs overflow-hidden shadow-xl border border-neutral-200 group"
+              className="relative rounded-xs overflow-hidden shadow-xl border border-neutral-200 group bg-neutral-100 min-h-[420px]"
             >
-              <img
-                src="/images/map_sialkot.jpg"
-                alt="Qadeer Legal Chambers Location Map - Office No 163.A, District Courts, Sialkot, 51310, Pakistan"
-                className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-102"
+              <iframe
+                title="Qadeer Legal Chambers Location Map - District Courts Sialkot"
+                src="https://maps.google.com/maps?q=Qadeer%20Law%20Firm,%20District%20Courts,%20Sialkot,%20Pakistan&t=&z=16&ie=UTF8&iwloc=&output=embed"
+                className="w-full h-[420px] sm:h-[480px] lg:h-[500px] border-0 block"
+                allowFullScreen
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
               />
 
-              {/* Interactive Map Overlay Controls */}
-              <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-xs px-3.5 py-2.5 rounded-xs shadow-md border border-neutral-200 text-xs max-w-[280px]">
+              {/* Chamber Address & Interactive Map Badge */}
+              <a
+                href="https://maps.app.goo.gl/5tTbdJ3DX2rig2DU7"
+                target="_blank"
+                rel="noreferrer"
+                className="absolute top-4 left-4 bg-white/95 hover:bg-white backdrop-blur-xs px-3.5 py-2.5 rounded-xs shadow-md border border-neutral-200 text-xs max-w-[280px] z-10 transition-colors block"
+              >
                 <div className="font-bold text-neutral-900 flex items-center gap-1.5">
                   <MapPin className="w-3.5 h-3.5 text-[#c27835] shrink-0" />
                   <span>Qadeer Legal Chambers</span>
@@ -51,9 +59,10 @@ export const ContactAppointmentSection: React.FC<ContactAppointmentSectionProps>
                 <div className="text-[11px] text-neutral-600 mt-0.5 leading-snug">
                   Office No 163.A, District Courts, Sialkot, 51310, Pakistan
                 </div>
-              </div>
+              </a>
 
-              <div className="absolute bottom-4 right-4">
+              {/* Direct Link to Original Google Maps */}
+              <div className="absolute bottom-4 right-4 z-10">
                 <motion.a
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}

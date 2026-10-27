@@ -52,6 +52,8 @@ export const WhyChooseUsSection: React.FC<WhyChooseUsSectionProps> = () => {
               <img
                 src="/images/why_choose_lawyers_new.jpg"
                 alt="Qadeer Legal Chambers Advocates analyzing case legal arguments in law library"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-103"
               />
 

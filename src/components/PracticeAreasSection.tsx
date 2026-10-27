@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { ChevronLeft, ChevronRight, Gavel, Scale, FileText, ShieldAlert, Users, Building2, Landmark, Briefcase } from 'lucide-react';
 
@@ -51,15 +51,28 @@ export const PracticeAreasSection: React.FC<PracticeAreasSectionProps> = () => {
   ];
 
   const [startIndex, setStartIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
+  const [isPaused, setIsPaused] = useState(false);
   const itemsPerPage = 3;
 
   const handlePrev = () => {
+    setDirection(-1);
     setStartIndex((prev) => (prev === 0 ? allAreas.length - itemsPerPage : Math.max(0, prev - 1)));
   };
 
-  const handleNext = () => {
+  const handleNext = useCallback(() => {
+    setDirection(1);
     setStartIndex((prev) => (prev + itemsPerPage >= allAreas.length ? 0 : prev + 1));
-  };
+  }, [allAreas.length, itemsPerPage]);
+
+  // Periodic auto-move animation for the cards
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = setInterval(() => {
+      handleNext();
+    }, 4500);
+    return () => clearInterval(timer);
+  }, [isPaused, handleNext]);
 
   const visibleAreas = allAreas.slice(startIndex, startIndex + itemsPerPage);
 
@@ -86,16 +99,16 @@ export const PracticeAreasSection: React.FC<PracticeAreasSectionProps> = () => {
         </motion.div>
 
         {/* Practice Areas Slider/Grid with Arrows */}
-        <div className="relative max-w-5xl mx-auto">
+        <div className="relative max-w-6xl mx-auto px-12 sm:px-16 md:px-20">
           {/* Left Arrow */}
           <motion.button
             whileHover={{ scale: 1.12, backgroundColor: '#af6625' }}
             whileTap={{ scale: 0.92 }}
             onClick={handlePrev}
-            className="absolute -left-3 sm:-left-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#c27835] text-white flex items-center justify-center shadow-lg transition-colors cursor-pointer"
+            className="absolute left-1 sm:left-2 md:left-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 md:w-11 md:h-11 rounded-full bg-[#c27835] text-white flex items-center justify-center shadow-lg transition-colors cursor-pointer"
             aria-label="Previous practice areas"
           >
-            <ChevronLeft className="w-5 h-5" />
+            <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6" />
           </motion.button>
 
           {/* Right Arrow */}
@@ -103,23 +116,28 @@ export const PracticeAreasSection: React.FC<PracticeAreasSectionProps> = () => {
             whileHover={{ scale: 1.12, backgroundColor: '#af6625' }}
             whileTap={{ scale: 0.92 }}
             onClick={handleNext}
-            className="absolute -right-3 sm:-right-5 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#c27835] text-white flex items-center justify-center shadow-lg transition-colors cursor-pointer"
+            className="absolute right-1 sm:right-2 md:right-3 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-10 sm:h-10 md:w-11 md:h-11 rounded-full bg-[#c27835] text-white flex items-center justify-center shadow-lg transition-colors cursor-pointer"
             aria-label="Next practice areas"
           >
-            <ChevronRight className="w-5 h-5" />
+            <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6" />
           </motion.button>
 
           {/* Cards Grid with Staggered Scroll Entrance & Spring Hover */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 px-4">
-            <AnimatePresence mode="wait">
+          <div 
+            className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8"
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+          >
+            <AnimatePresence mode="wait" custom={direction}>
               {visibleAreas.map((area, idx) => {
                 const Icon = area.icon;
                 return (
                   <motion.div
                     key={`${startIndex}-${idx}`}
-                    initial={{ opacity: 0, y: 25, scale: 0.97 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    exit={{ opacity: 0, y: -20, scale: 0.97 }}
+                    custom={direction}
+                    initial={{ opacity: 0, x: direction > 0 ? 55 : -55, scale: 0.98 }}
+                    animate={{ opacity: 1, x: 0, scale: 1 }}
+                    exit={{ opacity: 0, x: direction > 0 ? -55 : 55, scale: 0.98 }}
                     transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.16, 1, 0.3, 1] }}
                     whileHover={{ y: -8, transition: { duration: 0.25 } }}
                     className="bg-white text-neutral-900 rounded-xs p-8 shadow-xl flex flex-col items-center text-center justify-between min-h-[300px] border border-neutral-100 group transition-shadow duration-300 hover:shadow-2xl"

@@ -44,6 +44,8 @@ export const FacingLegalProblemSection: React.FC<FacingLegalProblemSectionProps>
               <img
                 src="/images/legal_problem_desk_new.jpg"
                 alt="Qadeer Legal Chambers Legal Consultation Desk with Scales of Justice and Case Briefs"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-auto object-cover transition-transform duration-700 hover:scale-103"
               />
             </motion.div>

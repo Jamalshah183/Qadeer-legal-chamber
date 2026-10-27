@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Award, Scale, BookOpen } from 'lucide-react';
+import { Award, Scale, BookOpen, ShieldCheck, Landmark, Globe2 } from 'lucide-react';
 
 interface FounderSectionProps {
   onContactClick?: () => void;
@@ -40,7 +40,7 @@ export const FounderSection: React.FC<FounderSectionProps> = () => {
               </motion.h2>
               <div className="text-sm sm:text-base font-semibold text-neutral-800 mt-1 flex items-center gap-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#c27835]" />
-                <span>Advocate High Court</span>
+                <span>Advocate High Court &bull; Legal Counsel &amp; Strategist</span>
               </div>
             </div>
 
@@ -50,40 +50,101 @@ export const FounderSection: React.FC<FounderSectionProps> = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.25 }}
-              className="flex flex-wrap gap-2.5 pt-1"
+              className="flex flex-wrap gap-2 pt-1"
             >
               <span className="inline-flex items-center gap-1.5 text-xs bg-neutral-100 text-neutral-800 px-3 py-1.5 rounded-xs font-medium hover:bg-[#faf7f4] transition-colors">
                 <Scale className="w-3.5 h-3.5 text-[#c27835]" />
-                <span>Litigation &amp; Courtroom Advocacy</span>
+                <span>Litigation &amp; Appellate Advocacy</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-xs bg-neutral-100 text-neutral-800 px-3 py-1.5 rounded-xs font-medium hover:bg-[#faf7f4] transition-colors">
+                <Landmark className="w-3.5 h-3.5 text-[#c27835]" />
+                <span>High Court Constitutional Writs</span>
               </span>
               <span className="inline-flex items-center gap-1.5 text-xs bg-neutral-100 text-neutral-800 px-3 py-1.5 rounded-xs font-medium hover:bg-[#faf7f4] transition-colors">
                 <BookOpen className="w-3.5 h-3.5 text-[#c27835]" />
-                <span>Legal Drafting &amp; Advisory</span>
+                <span>Corporate &amp; Commercial Advisory</span>
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-xs bg-neutral-100 text-neutral-800 px-3 py-1.5 rounded-xs font-medium hover:bg-[#faf7f4] transition-colors">
+                <Globe2 className="w-3.5 h-3.5 text-[#c27835]" />
+                <span>Overseas Pakistanis Legal Protection</span>
               </span>
               <span className="inline-flex items-center gap-1.5 text-xs bg-neutral-100 text-neutral-800 px-3 py-1.5 rounded-xs font-medium hover:bg-[#faf7f4] transition-colors">
                 <Award className="w-3.5 h-3.5 text-[#c27835]" />
-                <span>Dispute Resolution</span>
+                <span>Dispute Resolution &amp; Arbitration</span>
               </span>
             </motion.div>
 
+            {/* In-depth Professional Biography */}
             <motion.div
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7, delay: 0.35 }}
-              className="space-y-4 pt-1"
+              className="space-y-3.5 pt-1"
             >
               <p className="text-xs sm:text-[13.5px] leading-relaxed text-neutral-600 text-justify">
-                Founder and Principal of Qadeer Legal Chambers, Mian Qadeer Hussain is an Advocate High Court practising in Pakistan, with extensive experience in litigation, legal drafting, dispute resolution and advisory work.
+                Founder and Principal of Qadeer Legal Chambers, Mian Qadeer Hussain is an Advocate High Court practising in Pakistan with extensive experience across trial courts, appellate benches, specialized judicial tribunals, and the High Court.
               </p>
 
               <p className="text-xs sm:text-[13.5px] leading-relaxed text-neutral-600 text-justify">
-                The Chambers is built upon a commitment to professional integrity, meticulous preparation and strong advocacy.
+                His practice covers complex civil litigation, commercial and contractual disputes, corporate governance, property matters, succession and family law, and constitutional writ petitions. He routinely advises corporate entities, commercial houses, and private clients on critical legal strategies and risk management.
               </p>
 
               <p className="text-xs sm:text-[13.5px] leading-relaxed text-neutral-600 text-justify">
-                His practice combines traditional courtroom advocacy with a modern approach to legal research, client communication and cross-border legal cooperation.
+                A notable cornerstone of his practice is dedicated legal advocacy for Overseas Pakistanis in the UK, North America, Europe, and the Middle East—safeguarding overseas-owned properties, resolving contentious inheritance rights, and providing trusted power-of-attorney representation without requiring clients to undertake frequent travel.
               </p>
+
+              <p className="text-xs sm:text-[13.5px] leading-relaxed text-neutral-600 text-justify">
+                Under his leadership, the Chambers upholds an unwavering standard of thorough statutory research, courtroom readiness, strict confidentiality, and client-centered ethical counsel.
+              </p>
+            </motion.div>
+
+            {/* Key Professional Pillars / Credentials Grid */}
+            <motion.div
+              initial={{ opacity: 0, y: 15 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: 0.4 }}
+              className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1"
+            >
+              <div className="border border-neutral-200/90 rounded-xs p-3.5 bg-neutral-50/60">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-[#c27835] mb-1 flex items-center gap-1.5">
+                  <Landmark className="w-3.5 h-3.5" />
+                  <span>Standing</span>
+                </div>
+                <div className="text-xs font-semibold text-neutral-900 leading-snug">
+                  Advocate High Court
+                </div>
+                <div className="text-[11px] text-neutral-500 mt-0.5 leading-tight">
+                  Licensed across High Courts &amp; Subordinate Courts in Pakistan
+                </div>
+              </div>
+
+              <div className="border border-neutral-200/90 rounded-xs p-3.5 bg-neutral-50/60">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-[#c27835] mb-1 flex items-center gap-1.5">
+                  <Globe2 className="w-3.5 h-3.5" />
+                  <span>Global Desk</span>
+                </div>
+                <div className="text-xs font-semibold text-neutral-900 leading-snug">
+                  Overseas Representation
+                </div>
+                <div className="text-[11px] text-neutral-500 mt-0.5 leading-tight">
+                  Dedicated counsel for UK, USA, EU &amp; Gulf expatriates
+                </div>
+              </div>
+
+              <div className="border border-neutral-200/90 rounded-xs p-3.5 bg-neutral-50/60">
+                <div className="text-[11px] font-bold uppercase tracking-wider text-[#c27835] mb-1 flex items-center gap-1.5">
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  <span>Practice Depth</span>
+                </div>
+                <div className="text-xs font-semibold text-neutral-900 leading-snug">
+                  Trial &amp; Appellate
+                </div>
+                <div className="text-[11px] text-neutral-500 mt-0.5 leading-tight">
+                  Civil, Constitutional, Corporate &amp; Family Law
+                </div>
+              </div>
             </motion.div>
 
             <motion.div
@@ -91,7 +152,7 @@ export const FounderSection: React.FC<FounderSectionProps> = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.45 }}
-              className="pt-3"
+              className="pt-2"
             >
               <motion.a
                 whileHover={{ scale: 1.04, backgroundColor: '#af6625' }}
@@ -122,6 +183,8 @@ export const FounderSection: React.FC<FounderSectionProps> = () => {
               <img
                 src="/images/founder_mian_qadeer_hussain.jpg"
                 alt="Mian Qadeer Hussain - Founder & Principal, Advocate High Court"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-auto object-cover object-top"
               />
               {/* Subtle elegant caption banner */}

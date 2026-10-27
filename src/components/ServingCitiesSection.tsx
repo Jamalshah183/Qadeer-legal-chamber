@@ -23,6 +23,8 @@ export const ServingCitiesSection: React.FC = () => {
               <img
                 src="/images/serving_cities_court_new.jpg"
                 alt="Lahore High Court and Judicial Representation across Punjab, Pakistan"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-auto object-cover transition-transform duration-700 hover:scale-103"
               />
             </motion.div>
