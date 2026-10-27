@@ -3,10 +3,10 @@ import { motion } from 'motion/react';
 import { Shield, Globe, Calendar, CheckCircle } from 'lucide-react';
 
 interface TeamSectionProps {
-  onBookLawyer: (lawyerName: string) => void;
+  onBookLawyer?: (lawyerName: string) => void;
 }
 
-export const TeamSection: React.FC<TeamSectionProps> = ({ onBookLawyer }) => {
+export const TeamSection: React.FC<TeamSectionProps> = () => {
   const teamMembers = [
     {
       name: 'Mian Qadeer Hussain',
@@ -123,17 +123,20 @@ export const TeamSection: React.FC<TeamSectionProps> = ({ onBookLawyer }) => {
                     </div>
                   </div>
 
-                  {/* Book Button */}
+                  {/* Book on WhatsApp Button */}
                   <div className="pt-3">
-                    <motion.button
+                    <motion.a
                       whileHover={{ scale: 1.02, backgroundColor: '#af6625' }}
                       whileTap={{ scale: 0.98 }}
-                      onClick={() => onBookLawyer(member.name)}
+                      href={`https://wa.me/923006140042?text=${encodeURIComponent(
+                        `Hello Qadeer Legal Chambers, I would like to consult with ${member.name} (${member.subRole}).`
+                      )}`}
+                      target="_blank"
+                      rel="noreferrer"
                       className="w-full bg-[#c27835] text-white text-xs font-bold py-3.5 px-6 rounded-xs tracking-wider uppercase transition-colors shadow-sm cursor-pointer flex items-center justify-center gap-2"
                     >
-                      <Calendar className="w-3.5 h-3.5" />
-                      <span>Book Consultation With {member.name.split(' ')[0]}</span>
-                    </motion.button>
+                      <span>CONTACT US</span>
+                    </motion.a>
                   </div>
                 </div>
               </motion.div>

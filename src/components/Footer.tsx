@@ -1,6 +1,4 @@
-import React from 'react';
 import { Facebook, MapPin, Phone, Mail } from 'lucide-react';
-import { WhatsAppIcon } from './WhatsAppIcon';
 
 export const Footer: React.FC = () => {
   return (
@@ -123,14 +121,14 @@ export const Footer: React.FC = () => {
                 </a>
               </li>
               <li className="flex items-center gap-2.5">
-                <WhatsAppIcon className="w-4 h-4 text-[#25D366] shrink-0" />
+                <Phone className="w-4 h-4 text-[#c27835] shrink-0" />
                 <a
                   href="https://wa.me/923006140042?text=Hello%20Qadeer%20Legal%20Chambers%2C%20I%20would%20like%20to%20consult%20an%20advocate."
                   target="_blank"
                   rel="noreferrer"
-                  className="hover:text-[#25D366] transition-colors flex items-center gap-1.5"
+                  className="hover:text-[#c27835] transition-colors flex items-center gap-1.5"
                 >
-                  <span className="text-neutral-400">WhatsApp Only:</span>
+                  <span className="text-neutral-400">Direct Line:</span>
                   <span className="font-semibold text-white">+92 300 6140042</span>
                 </a>
               </li>

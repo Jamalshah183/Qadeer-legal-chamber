@@ -1,47 +1,26 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { motion } from 'motion/react';
-import { MapPin, ExternalLink, CheckCircle2 } from 'lucide-react';
-import { WhatsAppIcon } from './WhatsAppIcon';
+import { MapPin, ExternalLink, Clock, Phone, ArrowRight } from 'lucide-react';
 
 interface ContactAppointmentSectionProps {
   initialService?: string;
   initialLawyer?: string;
 }
 
-export const ContactAppointmentSection: React.FC<ContactAppointmentSectionProps> = ({
-  initialService,
-  initialLawyer,
-}) => {
-  const [formData, setFormData] = useState({
-    name: '',
-    phone: '',
-    email: '',
-    details: '',
-  });
+export const ContactAppointmentSection: React.FC<ContactAppointmentSectionProps> = () => {
+  const phoneNumber = '+92 300 6140042';
+  const redirectUrl =
+    'https://wa.me/923006140042?text=Hello%20Qadeer%20Legal%20Chambers%2C%20I%20would%20like%20to%20consult%20with%20an%20advocate%20regarding%20a%20legal%20matter.';
 
-  const [submitted, setSubmitted] = useState(false);
-  const [loading, setLoading] = useState(false);
-
-  const buildWhatsAppUrl = () => {
-    const text = `Hello Qadeer Legal Chambers,\n\nName: ${formData.name || 'Client'}\nPhone: ${formData.phone || ''}${formData.email ? `\nEmail: ${formData.email}` : ''}${initialService ? `\nService: ${initialService}` : ''}${initialLawyer ? `\nAdvocate: ${initialLawyer}` : ''}${formData.details ? `\nLegal Inquiry: ${formData.details}` : ''}\n\nI would like to consult with an advocate.`;
-    return `https://wa.me/923006140042?text=${encodeURIComponent(text)}`;
-  };
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!formData.name || !formData.phone) return;
-
-    setLoading(true);
-    const waUrl = buildWhatsAppUrl();
-    setTimeout(() => {
-      setLoading(false);
-      setSubmitted(true);
-      window.open(waUrl, '_blank', 'noopener,noreferrer');
-    }, 400);
-  };
+  const quickTopics = [
+    { label: 'High Court & Civil Litigation', text: 'Hello Qadeer Legal Chambers, I need legal representation in High Court / Civil Litigation.' },
+    { label: 'Criminal & Bail Matters', text: 'Hello Qadeer Legal Chambers, I need urgent legal assistance regarding a Criminal / Bail matter.' },
+    { label: 'Immigration & International Law', text: 'Hello Qadeer Legal Chambers, I would like to consult with Arfan Shahzad Advocate regarding Immigration and Visas.' },
+    { label: 'Succession & Property Dispute', text: 'Hello Qadeer Legal Chambers, I need legal assistance regarding a Property / Succession matter.' },
+  ];
 
   return (
-    <section className="py-20 lg:py-24 bg-white overflow-hidden" id="contact">
+    <section className="py-20 lg:py-24 bg-white overflow-hidden border-t border-neutral-100" id="contact">
       <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
           {/* Left Column: Location Map with Scroll Reveal */}
@@ -90,7 +69,7 @@ export const ContactAppointmentSection: React.FC<ContactAppointmentSectionProps>
             </motion.div>
           </motion.div>
 
-          {/* Right Column: Make Appointment Form with Scroll Reveal */}
+          {/* Right Column: Direct Contact Hub (No Forms, No WhatsApp mentions) */}
           <motion.div
             initial={{ opacity: 0, x: 35 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -98,143 +77,79 @@ export const ContactAppointmentSection: React.FC<ContactAppointmentSectionProps>
             transition={{ duration: 0.85, ease: [0.16, 1, 0.3, 1] }}
             className="lg:col-span-6"
           >
-            <div className="bg-white border border-neutral-200 rounded-xs p-6 sm:p-8 shadow-md">
-              {submitted ? (
-                <motion.div
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  className="py-10 text-center space-y-4"
-                >
-                  <div className="w-14 h-14 bg-emerald-50 text-emerald-600 rounded-full flex items-center justify-center mx-auto">
-                    <CheckCircle2 className="w-8 h-8" />
-                  </div>
-                  <h3 className="font-serif font-bold text-xl text-neutral-900">
-                    Appointment Details Prepared
-                  </h3>
-                  <p className="text-xs sm:text-sm text-neutral-600 max-w-md mx-auto leading-relaxed">
-                    Thank you, <span className="font-semibold text-neutral-900">{formData.name}</span>. Click the button below to connect with Qadeer Legal Chambers directly on WhatsApp.
-                  </p>
+            <div className="bg-[#faf9f8] border border-neutral-200 rounded-xs p-6 sm:p-9 shadow-lg space-y-6">
+              {/* Header */}
+              <div>
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#c27835]/15 text-[#c27835] text-xs font-bold uppercase tracking-wider mb-2">
+                  <Phone className="w-3.5 h-3.5" />
+                  <span>Immediate Consultation</span>
+                </div>
+                <h3 className="font-serif font-bold text-2xl sm:text-3xl text-neutral-900 leading-tight">
+                  Reach Out to Qadeer Legal Chambers
+                </h3>
+                <p className="text-xs sm:text-sm text-neutral-600 mt-1.5 leading-relaxed">
+                  No lengthy forms to fill. Click the button below to connect with our legal team directly for immediate counsel and confidential legal assistance.
+                </p>
+              </div>
 
-                  <div className="pt-2">
-                    <a
-                      href={buildWhatsAppUrl()}
+              {/* Highlighted Primary Direct Action */}
+              <div>
+                <motion.a
+                  whileHover={{ scale: 1.02, backgroundColor: '#af6625' }}
+                  whileTap={{ scale: 0.98 }}
+                  href={redirectUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-full bg-[#c27835] text-white font-bold text-sm sm:text-base py-4 px-6 rounded-xs uppercase tracking-wider shadow-lg flex items-center justify-center gap-3 transition-colors cursor-pointer"
+                >
+                  <Phone className="w-5 h-5" />
+                  <span>Contact Us: {phoneNumber}</span>
+                </motion.a>
+                <p className="text-[11.5px] text-center text-neutral-500 mt-2">
+                  * Official chamber inquiries &amp; client consultations receive priority legal attention.
+                </p>
+              </div>
+
+              {/* Quick Topic Prompts that redirect to chat directly */}
+              <div className="pt-2 border-t border-neutral-200">
+                <span className="text-xs font-bold uppercase tracking-wider text-neutral-700 block mb-2.5">
+                  Select a Legal Topic to Start Consultation:
+                </span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {quickTopics.map((topic, idx) => (
+                    <motion.a
+                      key={idx}
+                      whileHover={{ scale: 1.02, x: 2 }}
+                      whileTap={{ scale: 0.98 }}
+                      href={`https://wa.me/923006140042?text=${encodeURIComponent(topic.text)}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-bold px-7 py-3.5 rounded-xs uppercase tracking-wider transition-colors shadow-md"
+                      className="bg-white hover:bg-[#faf7f4] border border-neutral-200/90 p-2.5 rounded-xs text-xs font-medium text-neutral-800 flex items-center justify-between transition-colors shadow-2xs group"
                     >
-                      <WhatsAppIcon className="w-4 h-4" />
-                      <span>Chat on WhatsApp (+92 300 6140042)</span>
-                    </a>
-                  </div>
+                      <span className="group-hover:text-[#c27835] transition-colors">{topic.label}</span>
+                      <ArrowRight className="w-3.5 h-3.5 text-[#c27835] shrink-0" />
+                    </motion.a>
+                  ))}
+                </div>
+              </div>
 
+              {/* Chamber Details */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs text-neutral-600 border-t border-neutral-200">
+                <div className="flex items-start gap-2">
+                  <Clock className="w-4 h-4 text-[#c27835] shrink-0 mt-0.5" />
                   <div>
-                    <button
-                      onClick={() => {
-                        setSubmitted(false);
-                        setFormData({ name: '', phone: '', email: '', details: '' });
-                      }}
-                      className="text-xs uppercase tracking-wider font-semibold text-[#c27835] hover:underline pt-2 cursor-pointer"
-                    >
-                      Submit Another Inquiry
-                    </button>
+                    <span className="font-semibold text-neutral-800 block">Chamber Hours:</span>
+                    <span>Mon – Sat: 9:00 AM – 7:00 PM</span>
                   </div>
-                </motion.div>
-              ) : (
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  {(initialService || initialLawyer) && (
-                    <motion.div
-                      initial={{ opacity: 0, y: -8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      className="bg-amber-50/80 border border-amber-200/60 p-3 rounded-xs text-xs text-amber-900"
-                    >
-                      {initialService && <div>Selected Matter: <strong>{initialService}</strong></div>}
-                      {initialLawyer && <div>Requested Advocate: <strong>{initialLawyer}</strong></div>}
-                    </motion.div>
-                  )}
-
+                </div>
+                <div className="flex items-start gap-2">
+                  <MapPin className="w-4 h-4 text-[#c27835] shrink-0 mt-0.5" />
                   <div>
-                    <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xs bg-[#25D366]/10 text-[#128C7E] text-[11px] font-bold uppercase tracking-wider mb-1.5">
-                      <WhatsAppIcon className="w-3.5 h-3.5" />
-                      <span>WhatsApp Outreach Only</span>
-                    </div>
-                    <h3 className="font-serif font-bold text-xl text-neutral-900 mb-1">
-                      Schedule a Consultation
-                    </h3>
-                    <p className="text-xs text-neutral-500">
-                      Reach out directly to Qadeer Legal Chambers via WhatsApp at <strong className="text-neutral-800">+92 300 6140042</strong>.
-                    </p>
+                    <span className="font-semibold text-neutral-800 block">Physical Location:</span>
+                    <span>Office No 163.A, District Courts, Sialkot</span>
                   </div>
-
-                  <div>
-                    <label className="block text-xs font-semibold text-neutral-700 mb-1">
-                      Full Name *
-                    </label>
-                    <input
-                      type="text"
-                      required
-                      placeholder="e.g. Tariq Mehmood"
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      className="w-full px-3.5 py-2.5 text-xs sm:text-sm border border-neutral-300 rounded-xs focus:outline-none focus:border-[#25D366] focus:ring-1 focus:ring-[#25D366] transition-all"
-                    />
-                  </div>
-
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                      <label className="block text-xs font-semibold text-neutral-700 mb-1">
-                        WhatsApp Number *
-                      </label>
-                      <input
-                        type="tel"
-                        required
-                        placeholder="e.g. +92 300 1234567"
-                        value={formData.phone}
-                        onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                        className="w-full px-3.5 py-2.5 text-xs sm:text-sm border border-neutral-300 rounded-xs focus:outline-none focus:border-[#25D366] focus:ring-1 focus:ring-[#25D366] transition-all"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-xs font-semibold text-neutral-700 mb-1">
-                        Email Address
-                      </label>
-                      <input
-                        type="email"
-                        placeholder="e.g. client@email.com"
-                        value={formData.email}
-                        onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full px-3.5 py-2.5 text-xs sm:text-sm border border-neutral-300 rounded-xs focus:outline-none focus:border-[#25D366] focus:ring-1 focus:ring-[#25D366] transition-all"
-                      />
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-semibold text-neutral-700 mb-1">
-                      Brief Legal Issue / Inquiry
-                    </label>
-                    <textarea
-                      rows={3}
-                      placeholder="Summarize your legal inquiry or case requirements..."
-                      value={formData.details}
-                      onChange={(e) => setFormData({ ...formData, details: e.target.value })}
-                      className="w-full px-3.5 py-2.5 text-xs sm:text-sm border border-neutral-300 rounded-xs focus:outline-none focus:border-[#25D366] focus:ring-1 focus:ring-[#25D366] transition-all"
-                    />
-                  </div>
-
-                  <motion.button
-                    whileHover={{ scale: 1.02, backgroundColor: '#1ebe5d' }}
-                    whileTap={{ scale: 0.98 }}
-                    type="submit"
-                    disabled={loading}
-                    className="w-full bg-[#25D366] text-white text-xs font-bold py-3.5 rounded-xs uppercase tracking-widest transition-all shadow-md active:scale-98 cursor-pointer disabled:opacity-60 flex items-center justify-center gap-2"
-                  >
-                    <WhatsAppIcon className="w-4 h-4" />
-                    <span>{loading ? 'Opening WhatsApp...' : 'SEND INQUIRY VIA WHATSAPP (+92 300 6140042)'}</span>
-                  </motion.button>
-                  <p className="text-[11px] text-center text-neutral-500 pt-0.5">
-                    * Qadeer Legal Chambers client communication is handled exclusively via WhatsApp.
-                  </p>
-                </form>
-              )}
+                </div>
+              </div>
             </div>
           </motion.div>
         </div>

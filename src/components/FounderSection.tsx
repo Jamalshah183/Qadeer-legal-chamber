@@ -3,10 +3,10 @@ import { motion } from 'motion/react';
 import { Award, Scale, BookOpen } from 'lucide-react';
 
 interface FounderSectionProps {
-  onContactClick: () => void;
+  onContactClick?: () => void;
 }
 
-export const FounderSection: React.FC<FounderSectionProps> = ({ onContactClick }) => {
+export const FounderSection: React.FC<FounderSectionProps> = () => {
   return (
     <section className="py-20 lg:py-24 bg-white border-t border-neutral-100 overflow-hidden" id="founder">
       <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-16">
@@ -93,14 +93,16 @@ export const FounderSection: React.FC<FounderSectionProps> = ({ onContactClick }
               transition={{ duration: 0.6, delay: 0.45 }}
               className="pt-3"
             >
-              <motion.button
+              <motion.a
                 whileHover={{ scale: 1.04, backgroundColor: '#af6625' }}
                 whileTap={{ scale: 0.97 }}
-                onClick={onContactClick}
-                className="bg-[#c27835] text-white text-xs font-bold tracking-widest px-8 py-3.5 rounded-xs uppercase transition-all shadow-md active:scale-98 cursor-pointer"
+                href="https://wa.me/923006140042?text=Hello%20Qadeer%20Legal%20Chambers%2C%20I%20would%20like%20to%20consult%20with%20Mian%20Qadeer%20Hussain%20Advocate%20High%20Court."
+                target="_blank"
+                rel="noreferrer"
+                className="bg-[#c27835] text-white text-xs font-bold tracking-widest px-8 py-3.5 rounded-xs uppercase transition-all shadow-md active:scale-98 cursor-pointer inline-flex items-center gap-2.5"
               >
-                CONTACT US
-              </motion.button>
+                <span>CONTACT US</span>
+              </motion.a>
             </motion.div>
           </motion.div>
 

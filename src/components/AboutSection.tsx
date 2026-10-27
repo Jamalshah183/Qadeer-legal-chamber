@@ -3,10 +3,10 @@ import { motion } from 'motion/react';
 import { CheckCircle2 } from 'lucide-react';
 
 interface AboutSectionProps {
-  onBookNow: () => void;
+  onBookNow?: () => void;
 }
 
-export const AboutSection: React.FC<AboutSectionProps> = ({ onBookNow }) => {
+export const AboutSection: React.FC<AboutSectionProps> = () => {
   return (
     <section className="py-20 lg:py-24 bg-white overflow-hidden" id="about">
       <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-16">
@@ -166,7 +166,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onBookNow }) => {
               highest standards of professional ethics and confidentiality.
             </motion.p>
 
-            {/* Book Now Button with Hover Interaction */}
+            {/* Book Now Button with Direct WhatsApp Link */}
             <motion.div
               initial={{ opacity: 0, y: 15 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -174,14 +174,16 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onBookNow }) => {
               transition={{ duration: 0.6, delay: 0.65 }}
               className="pt-2"
             >
-              <motion.button
+              <motion.a
                 whileHover={{ scale: 1.04, backgroundColor: '#af6625' }}
                 whileTap={{ scale: 0.97 }}
-                onClick={onBookNow}
-                className="bg-[#c27835] text-white text-xs font-semibold tracking-widest px-8 py-3.5 rounded-xs uppercase transition-all shadow-md active:scale-98 cursor-pointer flex items-center gap-2"
+                href="https://wa.me/923006140042?text=Hello%20Qadeer%20Legal%20Chambers%2C%20I%20would%20like%20to%20book%20a%20legal%20consultation."
+                target="_blank"
+                rel="noreferrer"
+                className="bg-[#c27835] text-white text-xs font-semibold tracking-widest px-8 py-3.5 rounded-xs uppercase transition-all shadow-md active:scale-98 cursor-pointer inline-flex items-center gap-2.5"
               >
-                <span>BOOK NOW</span>
-              </motion.button>
+                <span>CONTACT US</span>
+              </motion.a>
             </motion.div>
           </motion.div>
         </div>

@@ -3,10 +3,10 @@ import { motion, AnimatePresence } from 'motion/react';
 import { ChevronLeft, ChevronRight, Gavel, Scale, FileText, ShieldAlert, Users, Building2, Landmark, Briefcase } from 'lucide-react';
 
 interface PracticeAreasSectionProps {
-  onSelectPracticeArea: (areaTitle: string) => void;
+  onSelectPracticeArea?: (areaTitle: string) => void;
 }
 
-export const PracticeAreasSection: React.FC<PracticeAreasSectionProps> = ({ onSelectPracticeArea }) => {
+export const PracticeAreasSection: React.FC<PracticeAreasSectionProps> = () => {
   const allAreas = [
     {
       title: 'Succession, Probate & Inheritance Cases',
@@ -138,15 +138,19 @@ export const PracticeAreasSection: React.FC<PracticeAreasSectionProps> = ({ onSe
                       {area.title}
                     </h3>
 
-                    {/* Button */}
-                    <motion.button
+                    {/* Direct WhatsApp Consultation Button */}
+                    <motion.a
                       whileHover={{ scale: 1.05, backgroundColor: '#af6625' }}
                       whileTap={{ scale: 0.95 }}
-                      onClick={() => onSelectPracticeArea(area.title)}
-                      className="mt-auto bg-[#c27835] text-white text-xs font-semibold px-6 py-2.5 rounded-xs tracking-wider uppercase transition-colors shadow-xs cursor-pointer"
+                      href={`https://wa.me/923006140042?text=${encodeURIComponent(
+                        `Hello Qadeer Legal Chambers, I need legal assistance regarding ${area.title}.`
+                      )}`}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="mt-auto bg-[#c27835] text-white text-xs font-semibold px-5 py-2.5 rounded-xs tracking-wider uppercase transition-colors shadow-xs cursor-pointer inline-flex items-center gap-2"
                     >
-                      Book Now
-                    </motion.button>
+                      <span>CONTACT US</span>
+                    </motion.a>
                   </motion.div>
                 );
               })}

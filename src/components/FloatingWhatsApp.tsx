@@ -1,12 +1,11 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { X } from 'lucide-react';
-import { WhatsAppIcon } from './WhatsAppIcon';
+import { X, Phone } from 'lucide-react';
 
 export const FloatingWhatsApp: React.FC = () => {
   const [showTooltip, setShowTooltip] = useState(true);
 
-  const whatsappUrl =
+  const contactUrl =
     'https://wa.me/923006140042?text=Hello%20Qadeer%20Legal%20Chambers%2C%20I%20would%20like%20to%20consult%20with%20an%20advocate.';
 
   return (
@@ -19,11 +18,14 @@ export const FloatingWhatsApp: React.FC = () => {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, scale: 0.95 }}
             transition={{ duration: 0.3 }}
-            className="mb-2 bg-white text-neutral-800 text-xs px-3.5 py-2 rounded-xs shadow-xl border border-neutral-200 flex items-center gap-2 max-w-[240px]"
+            className="mb-2 bg-white text-neutral-800 text-xs px-3.5 py-2.5 rounded-xs shadow-2xl border border-neutral-200 flex items-center gap-2 max-w-[260px]"
           >
             <div className="flex-1 leading-snug">
-              <span className="font-bold text-neutral-900 block">Need Legal Advice?</span>
-              <span className="text-[11px] text-neutral-500">Chat with us on WhatsApp only</span>
+              <span className="font-bold text-neutral-900 block flex items-center gap-1.5">
+                <Phone className="w-3.5 h-3.5 text-[#c27835]" />
+                <span>Contact Our Chambers</span>
+              </span>
+              <span className="text-[11px] text-neutral-500">Direct consultation line: +92 300 6140042</span>
             </div>
             <button
               onClick={() => setShowTooltip(false)}
@@ -38,18 +40,19 @@ export const FloatingWhatsApp: React.FC = () => {
 
       {/* Floating Action Button */}
       <motion.a
-        whileHover={{ scale: 1.08 }}
-        whileTap={{ scale: 0.92 }}
-        href={whatsappUrl}
+        whileHover={{ scale: 1.05, y: -2 }}
+        whileTap={{ scale: 0.95 }}
+        href={contactUrl}
         target="_blank"
         rel="noreferrer"
-        className="w-14 h-14 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-2xl hover:bg-[#1ebe5d] transition-colors relative group"
-        aria-label="Chat on WhatsApp +92 300 6140042"
-        title="Chat on WhatsApp (+92 300 6140042)"
+        className="flex items-center gap-2.5 bg-[#c27835] hover:bg-[#af6625] text-white px-4 py-3 sm:px-5 sm:py-3.5 rounded-full shadow-[0_8px_25px_rgba(194,120,53,0.45)] transition-all cursor-pointer font-sans text-xs sm:text-sm font-bold tracking-wider uppercase border border-amber-300/30 group"
+        aria-label="Contact Us: +92 300 6140042"
+        title="Contact Us: +92 300 6140042"
       >
-        {/* Pulsing ring */}
-        <span className="absolute inset-0 rounded-full bg-[#25D366] animate-ping opacity-25 pointer-events-none" />
-        <WhatsAppIcon className="w-7 h-7" />
+        <div className="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+          <Phone className="w-4 h-4 text-white" />
+        </div>
+        <span>Contact Us</span>
       </motion.a>
     </div>
   );

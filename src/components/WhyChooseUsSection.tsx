@@ -1,17 +1,13 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { Phone, ArrowRight } from 'lucide-react';
-import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface WhyChooseUsSectionProps {
-  onConsultationClick: () => void;
-  onQuoteClick: () => void;
+  onConsultationClick?: () => void;
+  onQuoteClick?: () => void;
 }
 
-export const WhyChooseUsSection: React.FC<WhyChooseUsSectionProps> = ({
-  onConsultationClick,
-  onQuoteClick,
-}) => {
+export const WhyChooseUsSection: React.FC<WhyChooseUsSectionProps> = () => {
   const cards = [
     {
       title: 'Distinguished Leadership',
@@ -70,14 +66,14 @@ export const WhyChooseUsSection: React.FC<WhyChooseUsSectionProps> = ({
                   whileHover={{ backgroundColor: '#050505' }}
                   className="bg-black/95 border border-neutral-800 p-4 sm:p-5 flex items-center gap-3.5 shadow-2xl transition-colors"
                 >
-                  <div className="w-10 h-10 rounded-full bg-[#25D366]/20 flex items-center justify-center text-[#25D366] shrink-0 group-hover/wa:scale-110 transition-transform">
-                    <WhatsAppIcon className="w-5 h-5" />
+                  <div className="w-10 h-10 rounded-full bg-[#c27835]/20 flex items-center justify-center text-[#c27835] shrink-0 group-hover/wa:scale-110 transition-transform">
+                    <Phone className="w-5 h-5" />
                   </div>
                   <div>
                     <div className="text-[11px] uppercase tracking-wider text-neutral-400 font-medium">
-                      Reach Us on WhatsApp Only
+                      Direct Chamber Line
                     </div>
-                    <div className="text-base sm:text-lg font-bold text-white group-hover/wa:text-[#25D366] transition-colors">
+                    <div className="text-base sm:text-lg font-bold text-white group-hover/wa:text-[#c27835] transition-colors">
                       +92 300 6140042
                     </div>
                   </div>
@@ -139,26 +135,30 @@ export const WhyChooseUsSection: React.FC<WhyChooseUsSectionProps> = ({
               ))}
             </motion.div>
 
-            {/* CTAs */}
+            {/* Direct WhatsApp CTAs */}
             <div className="flex flex-wrap items-center gap-4 pt-2">
-              <motion.button
+              <motion.a
                 whileHover={{ scale: 1.04, backgroundColor: '#af6625' }}
                 whileTap={{ scale: 0.97 }}
-                onClick={onConsultationClick}
-                className="bg-[#c27835] text-white text-xs font-semibold tracking-widest px-7 py-3.5 rounded-xs uppercase transition-all shadow-md active:scale-98 cursor-pointer"
+                href="https://wa.me/923006140042?text=Hello%20Qadeer%20Legal%20Chambers%2C%20I%20would%20like%20to%20request%20a%20free%20legal%20consultation."
+                target="_blank"
+                rel="noreferrer"
+                className="bg-[#c27835] text-white text-xs font-semibold tracking-widest px-7 py-3.5 rounded-xs uppercase transition-all shadow-md active:scale-98 cursor-pointer inline-flex items-center gap-2.5"
               >
-                FREE CONSULTATION
-              </motion.button>
+                <span>CONTACT US</span>
+              </motion.a>
 
-              <motion.button
+              <motion.a
                 whileHover={{ scale: 1.04, borderColor: '#c27835', color: '#c27835' }}
                 whileTap={{ scale: 0.97 }}
-                onClick={onQuoteClick}
-                className="bg-transparent border border-neutral-700 hover:border-[#c27835] text-white text-xs font-semibold tracking-widest px-7 py-3.5 rounded-xs uppercase transition-all flex items-center gap-2 active:scale-98 cursor-pointer"
+                href="https://wa.me/923006140042?text=Hello%20Qadeer%20Legal%20Chambers%2C%20I%20would%20like%20to%20get%20a%20fee%20quote%20for%20a%20legal%20matter."
+                target="_blank"
+                rel="noreferrer"
+                className="bg-transparent border border-neutral-700 hover:border-[#c27835] text-white text-xs font-semibold tracking-widest px-7 py-3.5 rounded-xs uppercase transition-all inline-flex items-center gap-2 active:scale-98 cursor-pointer"
               >
                 <span>GET A QUOTE</span>
                 <ArrowRight className="w-3.5 h-3.5" />
-              </motion.button>
+              </motion.a>
             </div>
           </motion.div>
         </div>

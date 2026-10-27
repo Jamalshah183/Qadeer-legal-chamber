@@ -3,14 +3,11 @@ import { motion } from 'motion/react';
 import { ChevronRight } from 'lucide-react';
 
 interface FacingLegalProblemSectionProps {
-  onConsultationClick: () => void;
-  onContactTeamClick: () => void;
+  onConsultationClick?: () => void;
+  onContactTeamClick?: () => void;
 }
 
-export const FacingLegalProblemSection: React.FC<FacingLegalProblemSectionProps> = ({
-  onConsultationClick,
-  onContactTeamClick,
-}) => {
+export const FacingLegalProblemSection: React.FC<FacingLegalProblemSectionProps> = () => {
   const col1 = [
     'Civil & Criminal Litigation',
     'Bail & Trial Matters',
@@ -121,25 +118,29 @@ export const FacingLegalProblemSection: React.FC<FacingLegalProblemSectionProps>
                     </motion.li>
                   ))}
 
-                  <li className="pt-3 flex flex-col gap-2">
-                    <motion.button
+                  <li className="pt-3 flex flex-col gap-2.5">
+                    <motion.a
                       whileHover={{ scale: 1.02, x: 4 }}
                       whileTap={{ scale: 0.98 }}
-                      onClick={onConsultationClick}
-                      className="text-[#c27835] hover:text-[#af6625] font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
+                      href="https://wa.me/923006140042?text=Hello%20Qadeer%20Legal%20Chambers%2C%20I%20would%20like%20to%20book%20a%20consultation%20for%20my%20legal%20problem."
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-[#c27835] hover:text-[#af6625] font-bold text-xs uppercase tracking-wider flex items-center gap-2 cursor-pointer transition-colors"
                     >
                       <span>Book a Consultation</span>
                       <ChevronRight className="w-3.5 h-3.5" />
-                    </motion.button>
-                    <motion.button
+                    </motion.a>
+                    <motion.a
                       whileHover={{ scale: 1.02, x: 4 }}
                       whileTap={{ scale: 0.98 }}
-                      onClick={onContactTeamClick}
-                      className="text-[#c27835] hover:text-[#af6625] font-bold text-xs uppercase tracking-wider flex items-center gap-1.5 cursor-pointer"
+                      href="https://wa.me/923006140042?text=Hello%20Qadeer%20Legal%20Chambers%2C%20I%20would%20like%20to%20speak%20with%20your%20legal%20advocacy%20team."
+                      target="_blank"
+                      rel="noreferrer"
+                      className="text-[#c27835] hover:text-[#af6625] font-bold text-xs uppercase tracking-wider flex items-center gap-2 cursor-pointer transition-colors"
                     >
                       <span>Speak With Our Legal Team</span>
                       <ChevronRight className="w-3.5 h-3.5" />
-                    </motion.button>
+                    </motion.a>
                   </li>
                 </ul>
               </div>

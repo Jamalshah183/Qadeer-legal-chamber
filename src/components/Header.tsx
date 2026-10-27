@@ -1,13 +1,12 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Clock, Phone, ChevronDown, Menu, X, Facebook, Twitter, Linkedin, Instagram } from 'lucide-react';
-import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface HeaderProps {
-  onOpenAppointment: () => void;
+  onOpenAppointment?: () => void;
 }
 
-export const Header: React.FC<HeaderProps> = ({ onOpenAppointment }) => {
+export const Header: React.FC<HeaderProps> = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [servicesDropdownOpen, setServicesDropdownOpen] = useState(false);
 
@@ -70,15 +69,15 @@ export const Header: React.FC<HeaderProps> = ({ onOpenAppointment }) => {
                 transition={{ duration: 0.5, delay: 0.2 }}
                 className="flex items-center gap-2"
               >
-                <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
+                <Phone className="w-3.5 h-3.5 text-[#c57d3c]" />
                 <a
                   href="https://wa.me/923006140042?text=Hello%20Qadeer%20Legal%20Chambers%2C%20I%20would%20like%20to%20consult%20with%20an%20advocate."
                   target="_blank"
                   rel="noreferrer"
-                  className="font-sans text-[12px] lg:text-[13px] text-neutral-200 hover:text-[#25D366] transition-colors flex items-center gap-1.5"
-                  title="Contact Qadeer Legal Chambers via WhatsApp"
+                  className="font-sans text-[12px] lg:text-[13px] text-neutral-200 hover:text-[#c57d3c] transition-colors flex items-center gap-1.5"
+                  title="Contact Qadeer Legal Chambers"
                 >
-                  <span className="text-neutral-400 font-normal">WhatsApp Only:</span>
+                  <span className="text-neutral-400 font-normal">Direct Line:</span>
                   <span className="font-semibold text-white">+92 300 6140042</span>
                 </a>
               </motion.div>
@@ -210,18 +209,19 @@ export const Header: React.FC<HeaderProps> = ({ onOpenAppointment }) => {
               </a>
             </nav>
 
-            {/* HIRE US NOW Button with Shimmer Sweep Effect */}
-            <motion.button
+            {/* CONTACT US Button with Direct WhatsApp Link */}
+            <motion.a
               whileHover={{ scale: 1.04, backgroundColor: '#a86124' }}
               whileTap={{ scale: 0.97 }}
-              onClick={onOpenAppointment}
+              href="https://wa.me/923006140042?text=Hello%20Qadeer%20Legal%20Chambers%2C%20I%20would%20like%20to%20hire%20your%20legal%20services."
+              target="_blank"
+              rel="noreferrer"
               className="relative overflow-hidden group bg-[#be7332] text-white text-xs lg:text-[13px] font-bold px-7 lg:px-8 py-3.5 rounded-[2px] flex items-center gap-2.5 uppercase tracking-[0.16em] transition-all shadow-md active:scale-98 cursor-pointer"
             >
               {/* Shimmer light sweep */}
               <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/25 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 pointer-events-none" />
-              <Phone className="w-3.5 h-3.5 fill-current" />
-              <span>HIRE US NOW</span>
-            </motion.button>
+              <span>CONTACT US</span>
+            </motion.a>
           </div>
         </div>
       </div>
@@ -238,16 +238,17 @@ export const Header: React.FC<HeaderProps> = ({ onOpenAppointment }) => {
         </a>
 
         <div className="flex items-center gap-3">
-          <motion.button
+          <motion.a
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.95 }}
-            onClick={onOpenAppointment}
+            href="https://wa.me/923006140042?text=Hello%20Qadeer%20Legal%20Chambers%2C%20I%20would%20like%20to%20hire%20your%20legal%20services."
+            target="_blank"
+            rel="noreferrer"
             className="relative overflow-hidden group bg-[#be7332] hover:bg-[#a86124] text-white text-[11.5px] font-bold px-3.5 py-2.5 rounded-[2px] uppercase tracking-wider flex items-center gap-1.5 transition-colors shadow-xs"
           >
             <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-600 pointer-events-none" />
-            <Phone className="w-3 h-3 fill-current" />
-            <span>HIRE US</span>
-          </motion.button>
+            <span>CONTACT US</span>
+          </motion.a>
 
           <motion.button
             whileTap={{ scale: 0.9 }}
@@ -278,10 +279,10 @@ export const Header: React.FC<HeaderProps> = ({ onOpenAppointment }) => {
                 href="https://wa.me/923006140042?text=Hello%20Qadeer%20Legal%20Chambers%2C%20I%20would%20like%20to%20consult%20with%20an%20advocate."
                 target="_blank"
                 rel="noreferrer"
-                className="text-[#25D366] font-bold flex items-center gap-1.5"
+                className="text-[#c57d3c] font-bold flex items-center gap-1.5"
               >
-                <WhatsAppIcon className="w-3.5 h-3.5" />
-                <span>WhatsApp: +92 300 6140042</span>
+                <Phone className="w-3.5 h-3.5" />
+                <span>+92 300 6140042</span>
               </a>
             </div>
 
@@ -342,16 +343,16 @@ export const Header: React.FC<HeaderProps> = ({ onOpenAppointment }) => {
               transition={{ delay: 0.3 }}
               className="pt-2"
             >
-              <button
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenAppointment();
-                }}
-                className="w-full bg-[#be7332] hover:bg-[#a86124] text-white text-xs font-bold py-3 rounded-[2px] uppercase tracking-[0.16em] flex items-center justify-center gap-2 shadow-md transition-colors"
+              <a
+                href="https://wa.me/923006140042?text=Hello%20Qadeer%20Legal%20Chambers%2C%20I%20would%20like%20to%20hire%20your%20legal%20services."
+                target="_blank"
+                rel="noreferrer"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full bg-[#be7332] hover:bg-[#a86124] text-white text-xs font-bold py-3.5 rounded-[2px] uppercase tracking-[0.16em] flex items-center justify-center gap-2 shadow-md transition-colors"
               >
-                <Phone className="w-3.5 h-3.5 fill-current" />
-                <span>HIRE US NOW</span>
-              </button>
+                <Phone className="w-4 h-4" />
+                <span>CONTACT US (+92 300 6140042)</span>
+              </a>
             </motion.div>
           </motion.div>
         )}
