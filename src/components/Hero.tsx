@@ -137,33 +137,6 @@ export const Hero: React.FC<HeroProps> = () => {
                   </motion.li>
                 ))}
               </motion.ul>
-
-              {/* Working CONTACT US Button with Direct WhatsApp Link */}
-              <motion.div
-                initial={{ opacity: 0, y: 20, scale: 0.95 }}
-                animate={{ opacity: 1, y: 0, scale: 1 }}
-                transition={{ duration: 0.65, delay: 0.75, ease: [0.16, 1, 0.3, 1] }}
-                className="pt-1 sm:pt-2"
-              >
-                <motion.a
-                  whileHover={{
-                    scale: 1.04,
-                    y: -2,
-                    backgroundColor: '#af6625',
-                    boxShadow: '0 8px 30px rgba(197, 125, 60, 0.5)',
-                  }}
-                  whileTap={{ scale: 0.97 }}
-                  href="https://wa.me/923006140042?text=Hello%20Qadeer%20Legal%20Chambers%2C%20I%20would%20like%20to%20consult%20with%20an%20advocate."
-                  target="_blank"
-                  rel="noreferrer"
-                  className="relative overflow-hidden group bg-[#c57d3c] text-white text-[11px] sm:text-xs md:text-[13px] font-sans font-bold tracking-[0.18em] sm:tracking-[0.2em] px-6 sm:px-9 py-3 sm:py-4 rounded-[2px] uppercase transition-all shadow-[0_4px_24px_rgba(197,125,60,0.35)] active:scale-98 cursor-pointer inline-flex items-center justify-center gap-2.5 border border-[#e08e48]/30"
-                  aria-label="Contact Qadeer Legal Chambers"
-                >
-                  {/* Shimmer Light Reflection */}
-                  <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700 pointer-events-none" />
-                  <span>CONTACT US</span>
-                </motion.a>
-              </motion.div>
             </div>
           </div>
         </div>

@@ -11,13 +11,13 @@ export const FounderSection: React.FC<FounderSectionProps> = () => {
     <section className="py-20 lg:py-24 bg-white border-t border-neutral-100 overflow-hidden" id="founder">
       <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-16">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left Column: Text & Credentials with Smooth Scroll Reveal */}
+          {/* Left Column: Text & Credentials with Smooth Scroll Reveal (order-2 on mobile, order-1 on desktop) */}
           <motion.div
             initial={{ opacity: 0, x: -35 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-7 space-y-5"
+            className="lg:col-span-7 space-y-5 order-2 lg:order-1"
           >
             <div>
               <motion.span
@@ -167,13 +167,13 @@ export const FounderSection: React.FC<FounderSectionProps> = () => {
             </motion.div>
           </motion.div>
 
-          {/* Right Column: Founder Framed Portrait Photo */}
+          {/* Right Column: Founder Framed Portrait Photo (order-1 on mobile so it displays at the top) */}
           <motion.div
             initial={{ opacity: 0, x: 35, scale: 0.97 }}
             whileInView={{ opacity: 1, x: 0, scale: 1 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.85, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="lg:col-span-5 flex justify-center lg:justify-end"
+            className="lg:col-span-5 flex justify-center lg:justify-end order-1 lg:order-2"
           >
             <motion.div
               whileHover={{ y: -4, scale: 1.01 }}

@@ -19,7 +19,6 @@ import { OverseasPakistanisSection } from './components/OverseasPakistanisSectio
 import { FAQSection } from './components/FAQSection.tsx';
 import { ContactAppointmentSection } from './components/ContactAppointmentSection.tsx';
 import { Footer } from './components/Footer.tsx';
-import { FloatingWhatsApp } from './components/FloatingWhatsApp.tsx';
 
 export default function App() {
   return (
@@ -73,9 +72,6 @@ export default function App() {
 
       {/* Footer */}
       <Footer />
-
-      {/* Floating Original WhatsApp Action Button */}
-      <FloatingWhatsApp />
     </div>
   );
 }
