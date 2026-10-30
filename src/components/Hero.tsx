@@ -26,24 +26,33 @@ export const Hero: React.FC<HeroProps> = () => {
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
         className="w-[84%] sm:w-[90%] md:w-[96%] lg:w-[95%] xl:w-[94%] 2xl:w-[93%] max-w-[360px] sm:max-w-[1850px] mx-auto relative z-10 overflow-hidden shadow-none bg-black"
       >
-        {/* Background Image Container with Cinematic Ken Burns Slow Zoom */}
+        {/* Background Image Container */}
         <motion.div
-          initial={{ scale: 1.08, opacity: 0.9 }}
-          animate={{ scale: 1, opacity: 1 }}
-          transition={{ duration: 1.8, ease: [0.16, 1, 0.3, 1] }}
-          className="relative w-full h-[430px] sm:h-[500px] md:h-[570px] lg:h-[630px] xl:h-[670px] overflow-hidden"
+          initial={{ opacity: 0.9 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+          className="relative w-full h-[430px] sm:h-[500px] md:h-[570px] lg:h-[630px] xl:h-[670px] overflow-hidden flex items-center justify-center bg-black"
         >
-          {/* Reduced Opacity Image */}
+          {/* Mobile Hero Background Image (Only for mobile version) */}
           <img
-            src="/images/lawyers_discussing_case.jpg"
-            alt="Qadeer Legal Chambers Advocates & Legal Consultants Discussing Legal Case"
+            src="/images/qadeer_mobile_hero_bleed.png"
+            alt="Qadeer Legal Chambers"
             fetchPriority="high"
             decoding="async"
-            className="w-full h-full object-cover object-center block opacity-50 sm:opacity-55 filter contrast-[1.05]"
+            className="block sm:hidden w-full h-full object-cover object-center opacity-95 filter contrast-[1.05]"
+          />
+
+          {/* Desktop/Tablet Hero Background Image (Kept for sm and up) */}
+          <img
+            src="/images/hero_chambers_lobby.png"
+            alt="Luxurious Qadeer Legal Chambers Lobby"
+            fetchPriority="high"
+            decoding="async"
+            className="hidden sm:block w-full h-full object-cover object-center opacity-85 sm:opacity-90 filter contrast-[1.05]"
           />
 
           {/* Vignette Gradient Scrim for Enhanced Text Legibility */}
-          <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent pointer-events-none" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black/60 sm:from-black/85 via-black/35 sm:via-black/55 to-black/15 sm:to-black/30 pointer-events-none" />
 
           {/* Ambient Warm Golden Aura Glow behind content */}
           <motion.div

@@ -37,3 +37,15 @@
 html {
   scroll-behavior: smooth;
 }
+
+/* Hero Lobby Image: perfectly frames the Qadeer Legal Chambers 3D gold logo on mobile, centered on desktop */
+.hero-lobby-img {
+  object-position: 81% 36%;
+}
+
+@media (min-width: 640px) {
+  .hero-lobby-img {
+    object-position: center center;
+  }
+}
+

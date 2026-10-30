@@ -43,7 +43,7 @@ export const TeamSection: React.FC<TeamSectionProps> = () => {
       name: 'Malik Inaam Ul Haq Awan',
       role: 'Advocate High Court',
       subRole: 'Advocate High Court',
-      image: '/images/malik_inaam.jpg',
+      image: '/images/malik_inaam.png',
       specializations: ['Commercial Litigation', 'Banking Recovery', 'Property & Land Laws'],
       description:
         'Advocate High Court specializing in commercial litigation, banking disputes, complex property cases, and corporate legal representation with a meticulous approach.',
