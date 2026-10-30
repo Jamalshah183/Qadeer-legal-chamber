@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { X, Phone } from 'lucide-react';
+import { X } from 'lucide-react';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 export const FloatingWhatsApp: React.FC = () => {
   const [showTooltip, setShowTooltip] = useState(true);
@@ -22,8 +23,8 @@ export const FloatingWhatsApp: React.FC = () => {
           >
             <div className="flex-1 leading-snug">
               <span className="font-bold text-neutral-900 block flex items-center gap-1.5">
-                <Phone className="w-3.5 h-3.5 text-[#c27835]" />
-                <span>Contact Our Chambers</span>
+                <WhatsAppIcon className="w-3.5 h-3.5" />
+                <span>WhatsApp Consultation</span>
               </span>
               <span className="text-[11px] text-neutral-500">Direct consultation line: +92 300 6140042</span>
             </div>
@@ -45,14 +46,14 @@ export const FloatingWhatsApp: React.FC = () => {
         href={contactUrl}
         target="_blank"
         rel="noreferrer"
-        className="flex items-center gap-2.5 bg-[#c27835] hover:bg-[#af6625] text-white px-4 py-3 sm:px-5 sm:py-3.5 rounded-full shadow-[0_8px_25px_rgba(194,120,53,0.45)] transition-all cursor-pointer font-sans text-xs sm:text-sm font-bold tracking-wider uppercase border border-amber-300/30 group"
-        aria-label="Contact Us: +92 300 6140042"
-        title="Contact Us: +92 300 6140042"
+        className="flex items-center gap-2.5 bg-[#25D366] hover:bg-[#20ba5a] text-white px-4 py-3 sm:px-5 sm:py-3.5 rounded-full shadow-[0_8px_25px_rgba(37,211,102,0.45)] transition-all cursor-pointer font-sans text-xs sm:text-sm font-bold tracking-wider uppercase border border-white/30 group"
+        aria-label="Contact Us on WhatsApp: +92 300 6140042"
+        title="Contact Us on WhatsApp: +92 300 6140042"
       >
-        <div className="w-7 h-7 rounded-full bg-white/20 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
-          <Phone className="w-4 h-4 text-white" />
+        <div className="w-7 h-7 rounded-full bg-white flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+          <WhatsAppIcon className="w-4 h-4" />
         </div>
-        <span>Contact Us</span>
+        <span>WhatsApp Us</span>
       </motion.a>
     </div>
   );

@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
-import { Shield, Globe, Calendar, CheckCircle } from 'lucide-react';
+import { Shield, Globe, Scale, Gavel, CheckCircle } from 'lucide-react';
+import { WhatsAppIcon } from './WhatsAppIcon';
 
 interface TeamSectionProps {
   onBookLawyer?: (lawyerName: string) => void;
@@ -28,6 +29,26 @@ export const TeamSection: React.FC<TeamSectionProps> = () => {
         'A professional and experienced lawyer specializing in Immigration Law, Study and Student Visa and International Law. Dedicated to providing professional legal advice, protecting clients’ interests, and achieving optimal legal outcomes.',
       badgeIcon: Globe,
     },
+    {
+      name: 'Mian Muhammad Saqlain',
+      role: 'Advocate High Court',
+      subRole: 'Advocate High Court',
+      image: '/images/mian_muhammad_saqlain.jpg',
+      specializations: ['Constitutional Petitions', 'Civil Suits', 'Criminal Defense'],
+      description:
+        'Advocate High Court with profound expertise in constitutional petitions, civil trials, criminal defense, and appellate advocacy in the High Court and subordinate judiciary.',
+      badgeIcon: Scale,
+    },
+    {
+      name: 'Malik Inaam Ul Haq Awan',
+      role: 'Advocate High Court',
+      subRole: 'Advocate High Court',
+      image: '/images/malik_inaam.jpg',
+      specializations: ['Commercial Litigation', 'Banking Recovery', 'Property & Land Laws'],
+      description:
+        'Advocate High Court specializing in commercial litigation, banking disputes, complex property cases, and corporate legal representation with a meticulous approach.',
+      badgeIcon: Gavel,
+    },
   ];
 
   return (
@@ -48,11 +69,11 @@ export const TeamSection: React.FC<TeamSectionProps> = () => {
             Our Professional Team
           </h2>
           <p className="text-xs sm:text-sm text-neutral-600 max-w-xl mx-auto font-normal">
-            Dedicated legal counsel offering courtroom excellence, immigration solutions, and cross-border advisory.
+            Dedicated legal counsel offering courtroom excellence, immigration solutions, constitutional advocacy, and corporate advisory.
           </p>
         </motion.div>
 
-        {/* 2 Featured Team Cards with Full-Height Portrait Visibility */}
+        {/* Team Cards Grid (2x2) with Full-Height Portrait Visibility */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-10 max-w-5xl mx-auto">
           {teamMembers.map((member, index) => {
             const BadgeIcon = member.badgeIcon;
@@ -62,7 +83,7 @@ export const TeamSection: React.FC<TeamSectionProps> = () => {
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
-                transition={{ duration: 0.75, delay: index * 0.15, ease: [0.16, 1, 0.3, 1] }}
+                transition={{ duration: 0.75, delay: index * 0.12, ease: [0.16, 1, 0.3, 1] }}
                 whileHover={{ y: -5 }}
                 className="bg-white rounded-xs overflow-hidden border border-neutral-200 shadow-md hover:shadow-2xl transition-all duration-300 flex flex-col group"
               >
@@ -125,7 +146,7 @@ export const TeamSection: React.FC<TeamSectionProps> = () => {
                     </div>
                   </div>
 
-                  {/* Book on WhatsApp Button */}
+                  {/* Consult on WhatsApp Button with Original WhatsApp Icon */}
                   <div className="pt-3">
                     <motion.a
                       whileHover={{ scale: 1.02, backgroundColor: '#af6625' }}
@@ -135,9 +156,10 @@ export const TeamSection: React.FC<TeamSectionProps> = () => {
                       )}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="w-full bg-[#c27835] text-white text-xs font-bold py-3.5 px-6 rounded-xs tracking-wider uppercase transition-colors shadow-sm cursor-pointer flex items-center justify-center gap-2"
+                      className="w-full bg-[#c27835] text-white text-xs font-bold py-3.5 px-6 rounded-xs tracking-wider uppercase transition-colors shadow-sm cursor-pointer flex items-center justify-center gap-2.5"
                     >
-                      <span>CONTACT US</span>
+                      <WhatsAppIcon className="w-4 h-4" />
+                      <span>CONSULT ON WHATSAPP</span>
                     </motion.a>
                   </div>
                 </div>

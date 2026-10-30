@@ -47,31 +47,39 @@ export const ServingCitiesSection: React.FC = () => {
                 className="h-[2.5px] bg-[#c27835] mb-3"
               />
               <h2 className="text-2xl sm:text-3xl lg:text-[2.1rem] font-serif font-bold text-neutral-900 leading-tight">
-                Serving Cities Across Pakistan
+                Our Offices &amp; Serving Cities Across Pakistan
               </h2>
             </div>
 
             <p className="text-xs sm:text-[13.5px] leading-relaxed text-neutral-600 text-justify">
-              Our firm regularly provides legal services, consultancy, and representation in matters relating
-              to civil, criminal, constitutional, family, taxation, corporate, and property law in the
-              following cities and surrounding regions:
+              Qadeer Legal Chambers maintains dedicated offices in both Sialkot and Lahore, providing comprehensive legal services, High Court representation, and professional consultancy across Punjab and Pakistan.
             </p>
 
-            <div className="flex flex-wrap gap-4 pt-2">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <motion.div
-                whileHover={{ y: -2, scale: 1.03 }}
-                className="flex items-center gap-2.5 bg-neutral-100 hover:bg-[#faf7f4] px-4 py-2.5 rounded-xs border border-neutral-200/70 transition-colors shadow-xs"
+                whileHover={{ y: -2, scale: 1.02 }}
+                className="bg-neutral-100 hover:bg-[#faf7f4] p-4 rounded-xs border border-neutral-200/80 transition-colors shadow-2xs space-y-1.5"
               >
-                <MapPin className="w-4 h-4 text-[#c27835]" />
-                <span className="text-xs sm:text-sm font-bold text-neutral-900">Sialkot (Principal Chambers)</span>
+                <div className="flex items-center gap-2">
+                  <MapPin className="w-4 h-4 text-[#c27835] shrink-0" />
+                  <span className="text-xs sm:text-sm font-bold text-neutral-900">Sialkot Office (Principal)</span>
+                </div>
+                <p className="text-[11.5px] text-neutral-600 pl-6 leading-snug">
+                  Office No 163.A, District Courts, Sialkot, 51310, Pakistan
+                </p>
               </motion.div>
 
               <motion.div
-                whileHover={{ y: -2, scale: 1.03 }}
-                className="flex items-center gap-2.5 bg-neutral-100 hover:bg-[#faf7f4] px-4 py-2.5 rounded-xs border border-neutral-200/70 transition-colors shadow-xs"
+                whileHover={{ y: -2, scale: 1.02 }}
+                className="bg-neutral-100 hover:bg-[#faf7f4] p-4 rounded-xs border border-neutral-200/80 transition-colors shadow-2xs space-y-1.5"
               >
-                <MapPin className="w-4 h-4 text-[#c27835]" />
-                <span className="text-xs sm:text-sm font-bold text-neutral-900">Lahore (Appellate &amp; High Court)</span>
+                <div className="flex items-center gap-2">
+                  <MapPin className="w-4 h-4 text-[#c27835] shrink-0" />
+                  <span className="text-xs sm:text-sm font-bold text-neutral-900">Lahore Office</span>
+                </div>
+                <p className="text-[11.5px] text-neutral-600 pl-6 leading-snug">
+                  Suite No 13, Third Floor, Sadiq Plaza, The Mall, Lahore
+                </p>
               </motion.div>
             </div>
           </motion.div>

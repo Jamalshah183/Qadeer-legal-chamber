@@ -46,20 +46,26 @@ export const ContactAppointmentSection: React.FC<ContactAppointmentSectionProps>
               />
 
               {/* Chamber Address & Interactive Map Badge */}
-              <a
-                href="https://maps.app.goo.gl/5tTbdJ3DX2rig2DU7"
-                target="_blank"
-                rel="noreferrer"
-                className="absolute top-4 left-4 bg-white/95 hover:bg-white backdrop-blur-xs px-3.5 py-2.5 rounded-xs shadow-md border border-neutral-200 text-xs max-w-[280px] z-10 transition-colors block"
-              >
-                <div className="font-bold text-neutral-900 flex items-center gap-1.5">
-                  <MapPin className="w-3.5 h-3.5 text-[#c27835] shrink-0" />
-                  <span>Qadeer Legal Chambers</span>
+              <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-xs px-3.5 py-2.5 rounded-xs shadow-md border border-neutral-200 text-xs max-w-[280px] z-10 space-y-2">
+                <div>
+                  <div className="font-bold text-neutral-900 flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5 text-[#c27835] shrink-0" />
+                    <span>Sialkot Office</span>
+                  </div>
+                  <div className="text-[11px] text-neutral-600 mt-0.5 leading-snug">
+                    Office No 163.A, District Courts, Sialkot, 51310, Pakistan
+                  </div>
                 </div>
-                <div className="text-[11px] text-neutral-600 mt-0.5 leading-snug">
-                  Office No 163.A, District Courts, Sialkot, 51310, Pakistan
+                <div className="border-t border-neutral-200 pt-1.5">
+                  <div className="font-bold text-neutral-900 flex items-center gap-1.5">
+                    <MapPin className="w-3.5 h-3.5 text-[#c27835] shrink-0" />
+                    <span>Lahore Office</span>
+                  </div>
+                  <div className="text-[11px] text-neutral-600 mt-0.5 leading-snug">
+                    Suite No 13, Third Floor, Sadiq Plaza, The Mall, Lahore
+                  </div>
                 </div>
-              </a>
+              </div>
 
               {/* Direct Link to Original Google Maps */}
               <div className="absolute bottom-4 right-4 z-10">
@@ -78,7 +84,7 @@ export const ContactAppointmentSection: React.FC<ContactAppointmentSectionProps>
             </motion.div>
           </motion.div>
 
-          {/* Right Column: Direct Contact Hub (No Forms, No WhatsApp mentions) */}
+          {/* Right Column: Direct Contact Hub */}
           <motion.div
             initial={{ opacity: 0, x: 35 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -142,7 +148,7 @@ export const ContactAppointmentSection: React.FC<ContactAppointmentSectionProps>
                 </div>
               </div>
 
-              {/* Chamber Details */}
+              {/* Chamber Details & Offices */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs text-neutral-600 border-t border-neutral-200">
                 <div className="flex items-start gap-2">
                   <Clock className="w-4 h-4 text-[#c27835] shrink-0 mt-0.5" />
@@ -154,8 +160,9 @@ export const ContactAppointmentSection: React.FC<ContactAppointmentSectionProps>
                 <div className="flex items-start gap-2">
                   <MapPin className="w-4 h-4 text-[#c27835] shrink-0 mt-0.5" />
                   <div>
-                    <span className="font-semibold text-neutral-800 block">Physical Location:</span>
-                    <span>Office No 163.A, District Courts, Sialkot</span>
+                    <span className="font-semibold text-neutral-800 block">Our Offices:</span>
+                    <span className="block text-[11px]">Sialkot: District Courts</span>
+                    <span className="block text-[11px]">Lahore: Sadiq Plaza, The Mall</span>
                   </div>
                 </div>
               </div>

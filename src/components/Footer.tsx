@@ -120,6 +120,17 @@ export const Footer: React.FC = () => {
                   Courts, Sialkot, 51310, Pakistan
                 </a>
               </li>
+              <li className="flex items-start gap-2.5">
+                <MapPin className="w-4 h-4 text-[#c27835] shrink-0 mt-0.5" />
+                <a
+                  href="https://maps.google.com/?q=Sadiq%20Plaza%20The%20Mall%20Lahore"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="leading-relaxed hover:text-[#c27835] transition-colors"
+                >
+                  <strong className="text-white">Lahore Office:</strong> Suite No 13, Third Floor, Sadiq Plaza, The Mall, Lahore, Pakistan
+                </a>
+              </li>
               <li className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[#c27835] shrink-0" />
                 <a
