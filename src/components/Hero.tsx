@@ -24,22 +24,22 @@ export const Hero: React.FC<HeroProps> = () => {
         initial={{ opacity: 0, y: 15 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="w-[84%] sm:w-[90%] md:w-[96%] lg:w-[95%] xl:w-[94%] 2xl:w-[93%] max-w-[360px] sm:max-w-[1850px] mx-auto relative z-10 overflow-hidden shadow-none bg-black"
+        className="w-[84%] sm:w-[90%] md:w-[96%] lg:w-[95%] xl:w-[94%] 2xl:w-[93%] max-w-[360px] sm:max-w-[1850px] mx-auto mt-6 sm:mt-0 relative z-10 overflow-hidden shadow-none bg-black"
       >
         {/* Background Image Container */}
         <motion.div
           initial={{ opacity: 0.9 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-          className="relative w-full h-[430px] sm:h-[500px] md:h-[570px] lg:h-[630px] xl:h-[670px] overflow-hidden flex items-center justify-center bg-black"
+          className="relative w-full aspect-[1148/1371] sm:aspect-auto sm:h-[500px] md:h-[570px] lg:h-[630px] xl:h-[670px] overflow-hidden flex items-center justify-center bg-black"
         >
           {/* Mobile Hero Background Image (Only for mobile version) */}
           <img
-            src="/images/qadeer_mobile_hero_bleed.png"
+            src="/images/qadeer_mobile_hero_new.png"
             alt="Qadeer Legal Chambers"
             fetchPriority="high"
             decoding="async"
-            className="block sm:hidden w-full h-full object-cover object-center opacity-95 filter contrast-[1.05]"
+            className="block sm:hidden w-full h-full object-contain object-center opacity-95 filter contrast-[1.05]"
           />
 
           {/* Desktop/Tablet Hero Background Image (Kept for sm and up) */}

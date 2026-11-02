@@ -76,9 +76,9 @@ export const Footer: React.FC = () => {
             </h4>
             <ul className="space-y-2.5 text-xs text-neutral-300">
               <li>
-                <a href="#faq" className="hover:text-white transition-colors flex items-center gap-2">
+                <a href="#contact" className="hover:text-white transition-colors flex items-center gap-2">
                   <span className="text-neutral-500">&gt;</span>
-                  <span>FAQs</span>
+                  <span>Contact &amp; Location</span>
                 </a>
               </li>
               <li>

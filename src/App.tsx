@@ -12,11 +12,8 @@ import { PracticeAreasSection } from './components/PracticeAreasSection.tsx';
 import { CommitmentSection } from './components/CommitmentSection.tsx';
 import { WhyChooseUsSection } from './components/WhyChooseUsSection.tsx';
 import { PhilosophyMissionSection } from './components/PhilosophyMissionSection.tsx';
-import { FacingLegalProblemSection } from './components/FacingLegalProblemSection.tsx';
-import { WhyTrustUsSection } from './components/WhyTrustUsSection.tsx';
 import { ServingCitiesSection } from './components/ServingCitiesSection.tsx';
 import { OverseasPakistanisSection } from './components/OverseasPakistanisSection.tsx';
-import { FAQSection } from './components/FAQSection.tsx';
 import { ContactAppointmentSection } from './components/ContactAppointmentSection.tsx';
 import { Footer } from './components/Footer.tsx';
 
@@ -48,23 +45,14 @@ export default function App() {
         {/* Why Choose Us / What Makes Us Different */}
         <WhyChooseUsSection />
 
-        {/* Our Professional Philosophy & Mission */}
+        {/* Our Professional Philosophy, Mission & Legal Solutions (Combined) */}
         <PhilosophyMissionSection />
-
-        {/* Facing a Legal Problem? */}
-        <FacingLegalProblemSection />
-
-        {/* Why Clients Trust Us */}
-        <WhyTrustUsSection />
 
         {/* Serving Cities Across Pakistan */}
         <ServingCitiesSection />
 
         {/* Serving Overseas Pakistanis Worldwide */}
         <OverseasPakistanisSection />
-
-        {/* Frequently Asked Questions */}
-        <FAQSection />
 
         {/* Sialkot Location Map & Direct WhatsApp Hub (Zero Forms) */}
         <ContactAppointmentSection />

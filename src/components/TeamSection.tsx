@@ -13,7 +13,7 @@ export const TeamSection: React.FC<TeamSectionProps> = () => {
       name: 'Mian Qadeer Hussain',
       role: 'Founder & CEO',
       subRole: 'Advocate High Court',
-      image: '/images/founder_mian_qadeer_hussain.jpg',
+      image: '/images/founder_mian_qadeer_hussain_new.png',
       specializations: ['High Court Litigation', 'Dispute Resolution', 'Strategic Advisory'],
       description:
         'Advocate High Court practicing in Pakistan with extensive experience in civil, criminal, constitutional, and commercial litigation, legal drafting, and corporate advisory work.',
@@ -33,7 +33,7 @@ export const TeamSection: React.FC<TeamSectionProps> = () => {
       name: 'Mian Muhammad Saqlain',
       role: 'Advocate High Court',
       subRole: 'Advocate High Court',
-      image: '/images/mian_muhammad_saqlain.jpg',
+      image: '/images/mian_muhammad_saqlain_new.png',
       specializations: ['Constitutional Petitions', 'Civil Suits', 'Criminal Defense'],
       description:
         'Advocate High Court with profound expertise in constitutional petitions, civil trials, criminal defense, and appellate advocacy in the High Court and subordinate judiciary.',
